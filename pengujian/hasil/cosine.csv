@@ -1,0 +1,16 @@
+﻿Threshold,Pertanyaan,Skor Cosine,Dokumen top-3,Lolos,Dokumen benar di top-3
+0.50,min biaya sekolah sebulan berapa sih?,0.5833,"045, 044, 046",Lolos,Ya
+0.50,jurusan di sini apa aja kak?,0.5763,"010, 007, 008",Lolos,Ya
+0.50,sekolahnya ada lab komputer ga?,0.6588,"035, 065, 074",Lolos,Ya
+0.50,gimana cara daftar masuk sini?,0.5490,"042, 041, 043",Lolos,Ya
+0.50,bisa minta nomor wa sekolah?,0.6894,"099, 048, 049",Lolos,Ya
+0.65,Berapa biaya SPP setiap bulannya?,0.8807,"045, 046, 044",Lolos,Ya
+0.65,Jurusan apa saja yang tersedia di SMK Taruna Warmadewa?,0.9831,"007, 008, 009",Lolos,Ya
+0.65,Lulusan Perhotelan bisa bekerja di mana saja?,0.7761,"093, 017, 018",Lolos,Ya
+0.65,Pelajaran apa yang diajarkan di kelas X Perhotelan?,0.9152,"022, 023, 024",Lolos,Ya
+0.65,Letak sekolah ini ada di mana?,0.8676,"049, 096, 099",Lolos,Ya
+0.75,Apa saja fasilitas SMK Taruna Warmadewa?,1.0000,"034, 081, 007",Lolos,Ya
+0.75,Prospek kerja jurusan DKV apa?,1.0000,"014, 013, 012",Lolos,Ya
+0.75,Apa visi SMK Taruna Warmadewa?,1.0000,"005, 006, 081",Lolos,Ya
+0.75,Apakah ada beasiswa?,1.0000,"047, 086, 055",Lolos,Ya
+0.75,Berapa SPP per bulan?,1.0000,"045, 046, 044",Lolos,Ya

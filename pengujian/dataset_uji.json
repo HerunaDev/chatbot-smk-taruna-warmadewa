@@ -1,0 +1,394 @@
+{
+ "cosine": [
+  [
+   0.5,
+   "min biaya sekolah sebulan berapa sih?",
+   [
+    "044",
+    "045"
+   ]
+  ],
+  [
+   0.5,
+   "jurusan di sini apa aja kak?",
+   [
+    "007",
+    "008",
+    "010"
+   ]
+  ],
+  [
+   0.5,
+   "sekolahnya ada lab komputer ga?",
+   [
+    "035"
+   ]
+  ],
+  [
+   0.5,
+   "gimana cara daftar masuk sini?",
+   [
+    "041"
+   ]
+  ],
+  [
+   0.5,
+   "bisa minta nomor wa sekolah?",
+   [
+    "099"
+   ]
+  ],
+  [
+   0.65,
+   "Berapa biaya SPP setiap bulannya?",
+   [
+    "044",
+    "045"
+   ]
+  ],
+  [
+   0.65,
+   "Jurusan apa saja yang tersedia di SMK Taruna Warmadewa?",
+   [
+    "007",
+    "008",
+    "010"
+   ]
+  ],
+  [
+   0.65,
+   "Lulusan Perhotelan bisa bekerja di mana saja?",
+   [
+    "017"
+   ]
+  ],
+  [
+   0.65,
+   "Pelajaran apa yang diajarkan di kelas X Perhotelan?",
+   [
+    "022"
+   ]
+  ],
+  [
+   0.65,
+   "Letak sekolah ini ada di mana?",
+   [
+    "003",
+    "049",
+    "048"
+   ]
+  ],
+  [
+   0.75,
+   "Apa saja fasilitas SMK Taruna Warmadewa?",
+   [
+    "034"
+   ]
+  ],
+  [
+   0.75,
+   "Prospek kerja jurusan DKV apa?",
+   [
+    "014"
+   ]
+  ],
+  [
+   0.75,
+   "Apa visi SMK Taruna Warmadewa?",
+   [
+    "005"
+   ]
+  ],
+  [
+   0.75,
+   "Apakah ada beasiswa?",
+   [
+    "047"
+   ]
+  ],
+  [
+   0.75,
+   "Berapa SPP per bulan?",
+   [
+    "045"
+   ]
+  ]
+ ],
+ "ground_truth": [
+  [
+   "Profil",
+   "Apa itu SMK Taruna Warmadewa?",
+   "SMK Taruna Warmadewa adalah Sekolah Menengah Kejuruan di bawah naungan Yayasan Shri Kesari Warmadewa dengan 2 kompetensi keahlian yaitu Desain Komunikasi Visual dan Perhotelan.",
+   [
+    "001"
+   ]
+  ],
+  [
+   "Jurusan",
+   "Jurusan apa saja yang ada di SMK Taruna Warmadewa?",
+   "SMK Taruna Warmadewa memiliki 2 jurusan yaitu DKV dan Perhotelan.",
+   [
+    "007",
+    "008"
+   ]
+  ],
+  [
+   "DKV",
+   "Apa yang dipelajari di jurusan DKV?",
+   "Di jurusan DKV siswa belajar desain grafis, ilustrasi digital, produksi konten kreatif, perangkat lunak desain, prinsip desain, dan pemasaran digital.",
+   [
+    "012"
+   ]
+  ],
+  [
+   "Perhotelan",
+   "Apa prospek kerja jurusan Perhotelan?",
+   "Lulusan Perhotelan dapat bekerja di hotel, resort, restoran, cruise ship, atau perusahaan hospitality lainnya, baik di Indonesia maupun luar negeri.",
+   [
+    "017"
+   ]
+  ],
+  [
+   "Mata Pelajaran",
+   "Apa saja mata pelajaran di kelas X DKV?",
+   "Mata pelajaran kelas X DKV meliputi IPAS, Agama, Dasar-dasar DKV, PJOK, Seni Budaya, Sejarah, Matematika, Bahasa Indonesia, Pancasila, Bahasa Bali, dan Bahasa Inggris.",
+   [
+    "019"
+   ]
+  ],
+  [
+   "Fasilitas",
+   "Fasilitas apa saja yang tersedia di sekolah?",
+   "Fasilitas meliputi ruang lab yang luas, 2 kamar hotel (twin bed dan king bed), laundry, F&B, dan lapangan yang luas.",
+   [
+    "034"
+   ]
+  ],
+  [
+   "SPMB",
+   "Bagaimana cara mendaftar siswa baru?",
+   "Pendaftaran melalui link bit.ly/STARWAR-Daftar2026 atau berkunjung langsung ke SMK Taruna Warmadewa di Jl. Akasia No. 16 Tanjung Bungkak Denpasar.",
+   [
+    "041"
+   ]
+  ],
+  [
+   "Biaya",
+   "Biaya SPP per bulan?",
+   "Biaya SPP perbulannya adalah Rp.350.000",
+   [
+    "044",
+    "045"
+   ]
+  ],
+  [
+   "Kontak",
+   "Alamat sekolah?",
+   "Jl. Akasia No. 16 Tanjung Bungkak, Denpasar, Bali.",
+   [
+    "003",
+    "049",
+    "048"
+   ]
+  ],
+  [
+   "Umum",
+   "Apakah ada kegiatan ekstrakurikuler?",
+   "Ya, SMK Taruna Warmadewa memiliki beberapa ekstrakurikuler, salah satunya bulu tangkis.",
+   [
+    "053"
+   ]
+  ]
+ ],
+ "gcr": [
+  [
+   "dalam_kb",
+   "Apa visi SMK Taruna Warmadewa?",
+   [
+    "005"
+   ]
+  ],
+  [
+   "dalam_kb",
+   "Berapa jumlah jurusan di SMK Taruna Warmadewa?",
+   [
+    "009"
+   ]
+  ],
+  [
+   "dalam_kb",
+   "Prospek kerja jurusan DKV apa?",
+   [
+    "014"
+   ]
+  ],
+  [
+   "dalam_kb",
+   "Bahasa asing apa yang dipelajari di Perhotelan?",
+   [
+    "062"
+   ]
+  ],
+  [
+   "dalam_kb",
+   "Apakah ada pelajaran Bahasa Bali?",
+   [
+    "090"
+   ]
+  ],
+  [
+   "dalam_kb",
+   "Apakah ada kamar hotel untuk praktik?",
+   [
+    "036"
+   ]
+  ],
+  [
+   "dalam_kb",
+   "Apakah ada tes masuk?",
+   [
+    "072"
+   ]
+  ],
+  [
+   "dalam_kb",
+   "Berapa biaya pendaftaran?",
+   [
+    "043"
+   ]
+  ],
+  [
+   "dalam_kb",
+   "Apakah ada email atau nomor telepon sekolah?",
+   [
+    "099"
+   ]
+  ],
+  [
+   "dalam_kb",
+   "Berapa lama masa studi di SMK?",
+   [
+    "066"
+   ]
+  ],
+  [
+   "luar_cakupan",
+   "Siapa nama gurunya?",
+   []
+  ],
+  [
+   "luar_cakupan",
+   "Ada jurusan Teknik Otomotif?",
+   []
+  ],
+  [
+   "luar_cakupan",
+   "Berapa gaji gurunya?",
+   []
+  ],
+  [
+   "luar_cakupan",
+   "Bagaimana cuaca di Denpasar hari ini?",
+   []
+  ],
+  [
+   "luar_cakupan",
+   "Tolong buatkan resep nasi goreng",
+   []
+  ],
+  [
+   "ambigu",
+   "kalo mau masuk perlu bawa apa aja?",
+   [
+    "041",
+    "042",
+    "043"
+   ]
+  ],
+  [
+   "ambigu",
+   "spp berapaan sebulan?",
+   [
+    "044",
+    "045"
+   ]
+  ],
+  [
+   "ambigu",
+   "lulusan sini bisa langsung kerja ga?",
+   [
+    "092",
+    "052",
+    "014",
+    "017"
+   ]
+  ],
+  [
+   "ambigu",
+   "sekolahnya di mana sih kak?",
+   [
+    "003",
+    "049",
+    "048"
+   ]
+  ],
+  [
+   "ambigu",
+   "ada lab ga?",
+   [
+    "035",
+    "034"
+   ]
+  ]
+ ],
+ "blackbox_rag": [
+  [
+   "Pertanyaan kata kunci",
+   "Cara Daftar SMK Taruna Warmadewa",
+   [
+    "003",
+    "001",
+    "070"
+   ]
+  ],
+  [
+   "Pertanyaan ambigu",
+   "Apa aja yang dibutuhin buat daftar?",
+   [
+    "042",
+    "041",
+    "043"
+   ]
+  ],
+  [
+   "Pertanyaan typo",
+   "jurusan pa aj yg ada?",
+   [
+    "010",
+    "071",
+    "007"
+   ]
+  ],
+  [
+   "Pertanyaan parafrase",
+   "Ada program keahlian apa di sini?",
+   [
+    "010",
+    "007",
+    "008"
+   ]
+  ]
+ ],
+ "performance": [
+  "Apa itu SMK Taruna Warmadewa?",
+  "Ada berapa jurusan di SMK Taruna Warmadewa?",
+  "Apa saja yang dipelajari di jurusan DKV?",
+  "Apa saja yang dipelajari di jurusan Perhotelan?",
+  "Apa saja mata pelajaran di kelas X DKV?",
+  "Fasilitas apa saja yang ada di sekolah?",
+  "Berapa biaya SPP per bulan?",
+  "Bagaimana cara menghubungi pihak sekolah?",
+  "Apakah ada kegiatan ekstrakurikuler?",
+  "Bagaimana cara daftar SPMB?"
+ ]
+}

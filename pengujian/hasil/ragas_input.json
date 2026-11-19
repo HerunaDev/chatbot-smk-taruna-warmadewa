@@ -1,0 +1,102 @@
+[
+ {
+  "user_input": "Apa itu SMK Taruna Warmadewa?",
+  "response": "SMK Taruna Warmadewa adalah Sekolah Menengah Kejuruan yang berada di bawah naungan Yayasan Shri Kesari Warmadewa. Sekolah ini memiliki 2 kompetensi keahlian, yaitu Desain Komunikasi Visual dan Perhotelan.",
+  "reference": "SMK Taruna Warmadewa adalah Sekolah Menengah Kejuruan di bawah naungan Yayasan Shri Kesari Warmadewa dengan 2 kompetensi keahlian yaitu Desain Komunikasi Visual dan Perhotelan.",
+  "retrieved_contexts": [
+   "Pertanyaan: Apa itu SMK Taruna Warmadewa?\nJawaban: SMK Taruna Warmadewa adalah Sekolah Menengah Kejuruan yang berada di bawah naungan Yayasan Shri Kesari Warmadewa. Sekolah ini memiliki 2 kompetensi keahlian yaitu Desain Komunikasi Visual dan Perhotelan.",
+   "Pertanyaan: Apa keunggulan SMK Taruna Warmadewa?\nJawaban: Keunggulan SMK Taruna Warmadewa antara lain kompetensi teknis berstandar internasional networking dengan lembaga internasional penguasaan bahasa asing dan pendidikan karakter berlandaskan Sapta Bayu.",
+   "Pertanyaan: Mengapa memilih SMK Taruna Warmadewa?\nJawaban: SMK Taruna Warmadewa menyiapkan lulusan yang terampil dan unggul dengan kompetensi teknis berstandar internasional serta memiliki penguasaan bahasa asing untuk berdaya saing global."
+  ]
+ },
+ {
+  "user_input": "Jurusan apa saja yang ada di SMK Taruna Warmadewa?",
+  "response": "Di SMK Taruna Warmadewa ada 2 jurusan, yaitu Desain Komunikasi Visual (DKV) dan Perhotelan.",
+  "reference": "SMK Taruna Warmadewa memiliki 2 jurusan yaitu DKV dan Perhotelan.",
+  "retrieved_contexts": [
+   "Pertanyaan: Jurusan apa saja yang ada di SMK Taruna Warmadewa?\nJawaban: SMK Taruna Warmadewa memiliki 2 kompetensi keahlian yaitu Desain Komunikasi Visual (DKV) dan Perhotelan.",
+   "Pertanyaan: Apa saja jurusan di SMK Taruna Warmadewa?\nJawaban: Ada 2 jurusan di SMK Taruna Warmadewa yaitu Desain Komunikasi Visual dan Perhotelan.",
+   "Pertanyaan: Berapa jumlah jurusan di SMK Taruna Warmadewa?\nJawaban: SMK Taruna Warmadewa memiliki 2 kompetensi keahlian."
+  ]
+ },
+ {
+  "user_input": "Apa yang dipelajari di jurusan DKV?",
+  "response": "Di jurusan DKV, kamu akan belajar tentang desain grafis, ilustrasi digital, produksi konten kreatif, perangkat lunak desain, prinsip desain, dan pemasaran digital.",
+  "reference": "Di jurusan DKV siswa belajar desain grafis, ilustrasi digital, produksi konten kreatif, perangkat lunak desain, prinsip desain, dan pemasaran digital.",
+  "retrieved_contexts": [
+   "Pertanyaan: Apa yang dipelajari di jurusan DKV?\nJawaban: Di jurusan DKV kamu akan belajar desain grafis ilustrasi digital produksi konten kreatif perangkat lunak desain prinsip desain dan pemasaran digital.",
+   "Pertanyaan: Apa itu jurusan DKV?\nJawaban: Desain Komunikasi Visual adalah kompetensi keahlian yang mempelajari cara mengubah ide menjadi karya visual yang menarik estetis dan bernilai tinggi. Siswa akan belajar desain grafis ilustrasi digital dan produksi konten kreatif.",
+   "Pertanyaan: Apa keunggulan jurusan DKV?\nJawaban: Jurusan DKV membekali siswa dengan keterampilan kreatif untuk berkarier di industri kreatif masa depan dengan menguasai desain grafis ilustrasi digital dan produksi konten."
+  ]
+ },
+ {
+  "user_input": "Apa prospek kerja jurusan Perhotelan?",
+  "response": "Lulusan Perhotelan dapat bekerja di hotel resort, restoran, *cruise ship*, atau perusahaan *hospitality* lainnya, baik di Indonesia maupun luar negeri.",
+  "reference": "Lulusan Perhotelan dapat bekerja di hotel, resort, restoran, cruise ship, atau perusahaan hospitality lainnya, baik di Indonesia maupun luar negeri.",
+  "retrieved_contexts": [
+   "Pertanyaan: Apa prospek kerja jurusan Perhotelan?\nJawaban: Lulusan Perhotelan dapat bekerja di hotel resort restoran cruise ship atau perusahaan hospitality lainnya baik di Indonesia maupun luar negeri.",
+   "Pertanyaan: Apa keunggulan jurusan Perhotelan?\nJawaban: Jurusan Perhotelan mempersiapkan siswa untuk bersaing di industri hospitality global.",
+   "Pertanyaan: Apa itu jurusan Perhotelan?\nJawaban: Jurusan Perhotelan mempelajari layanan hotel manajemen tamu dan etika profesional untuk siap bekerja di industri perhotelan global."
+  ]
+ },
+ {
+  "user_input": "Apa saja mata pelajaran di kelas X DKV?",
+  "response": "Mata pelajaran di kelas X DKV meliputi IPAS Agama Dasar Dasar DKV PJOK Seni Budaya Sejarah Matematika Bahasa Indonesia Pancasila Bahasa Bali dan Bahasa Inggris.",
+  "reference": "Mata pelajaran kelas X DKV meliputi IPAS, Agama, Dasar-dasar DKV, PJOK, Seni Budaya, Sejarah, Matematika, Bahasa Indonesia, Pancasila, Bahasa Bali, dan Bahasa Inggris.",
+  "retrieved_contexts": [
+   "Pertanyaan: Apa saja mata pelajaran di kelas X DKV?\nJawaban: Mata pelajaran kelas X DKV meliputi IPAS Agama Dasar Dasar DKV PJOK Seni Budaya Sejarah Matematika Bahasa Indonesia Pancasila Bahasa Bali dan Bahasa Inggris.",
+   "Pertanyaan: Apa saja mata pelajaran di kelas XI DKV?\nJawaban: Mata pelajaran kelas XI DKV meliputi Karya Desain Agama Bahasa Inggris Sejarah Bahasa Indonesia Matematika PJOK Bahasa Bali Prinsip Desain Desain Brief Pancasila KIK Pemasaran Digital dan Perangkat Lunak Desain.",
+   "Pertanyaan: Apa saja mata pelajaran di kelas XII DKV?\nJawaban: Mata pelajaran kelas XII DKV meliputi Pendidikan Pancasila Desain Brief Bahasa Inggris KIK Matematika Bahasa Bali Agama dan Bahasa Indonesia."
+  ]
+ },
+ {
+  "user_input": "Fasilitas apa saja yang tersedia di sekolah?",
+  "response": "Di SMK Taruna Warmadewa, tersedia fasilitas berupa ruang laboratorium yang luas, 2 kamar hotel lengkap dengan twin bed dan king bed, fasilitas laundry, F&B, serta lapangan yang luas.",
+  "reference": "Fasilitas meliputi ruang lab yang luas, 2 kamar hotel (twin bed dan king bed), laundry, F&B, dan lapangan yang luas.",
+  "retrieved_contexts": [
+   "Pertanyaan: Apa saja fasilitas SMK Taruna Warmadewa?\nJawaban: Fasilitas SMK Taruna Warmadewa meliputi ruang lab yang luas 2 kamar hotel lengkap dengan twin bed dan king bed laundry F&B dan lapangan yang luas.",
+   "Pertanyaan: Apakah ada lab di SMK Taruna Warmadewa?\nJawaban: Ya SMK Taruna Warmadewa memiliki ruang laboratorium yang luas untuk mendukung pembelajaran praktik siswa.",
+   "Pertanyaan: Apakah ada kamar hotel untuk praktik?\nJawaban: Ya ada 2 kamar hotel lengkap dengan twin bed dan king bed untuk praktik siswa jurusan Perhotelan."
+  ]
+ },
+ {
+  "user_input": "Bagaimana cara mendaftar siswa baru?",
+  "response": "Halo! Untuk mendaftar siswa baru di SMK Taruna Warmadewa, kamu bisa melakukannya melalui link bit.ly/STARWAR-Daftar2026 atau dengan datang langsung ke sekolah kami di Jl. Akasia No. 16 Tanjung Bungkak, Denpasar.",
+  "reference": "Pendaftaran melalui link bit.ly/STARWAR-Daftar2026 atau berkunjung langsung ke SMK Taruna Warmadewa di Jl. Akasia No. 16 Tanjung Bungkak Denpasar.",
+  "retrieved_contexts": [
+   "Pertanyaan: Bagaimana cara mendaftar siswa baru?\nJawaban: Untuk pendaftaran bisa melalui link bit.ly/STARWAR-Daftar2026 atau berkunjung langsung ke SMK Taruna Warmadewa di Jl. Akasia No. 16 Tanjung Bungkak Denpasar.",
+   "Pertanyaan: Kapan pendaftaran siswa baru dibuka?\nJawaban: Pendafataran siswa baru dibuka pada periode SPMB dan bisa melalui link bit.ly/STARWAR-Daftar2026 atau berkunjung langsung ke SMK Taruna Warmadewa.",
+   "Pertanyaan: Berapa biaya pendaftaran?\nJawaban: Tidak ada biaya pendaftaran. bisa daftar melalui bit.ly/STARWAR-Daftar2026."
+  ]
+ },
+ {
+  "user_input": "Biaya SPP per bulan?",
+  "response": "Biaya SPP per bulannya adalah Rp.350.000.",
+  "reference": "Biaya SPP perbulannya adalah Rp.350.000",
+  "retrieved_contexts": [
+   "Pertanyaan: Berapa SPP per bulan?\nJawaban: Biaya SPP Perbulannya adalah Rp.350.000",
+   "Pertanyaan: Apakah ada biaya lain selain SPP?\nJawaban: Untuk pendaftaran tidak dikenakan biaya. Bisa melalui bit.ly/STARWAR-Daftar2026",
+   "Pertanyaan: Apakah ada beasiswa?\nJawaban: Untuk informasi mengenai program beasiswa yang tersedia silakan menghubungi bagian Tata Usaha sekolah."
+  ]
+ },
+ {
+  "user_input": "Alamat sekolah?",
+  "response": "Sekolah kami berlokasi di Jl. Akasia No. 16 Tanjung Bungkak Denpasar Bali.",
+  "reference": "Jl. Akasia No. 16 Tanjung Bungkak, Denpasar, Bali.",
+  "retrieved_contexts": [
+   "Pertanyaan: Di mana lokasi sekolah?\nJawaban: Sekolah berada di pusat Kota Denpasar tepatnya di Jl. Akasia No. 16 Tanjung Bungkak Denpasar Bali.",
+   "Pertanyaan: Apakah ada email atau nomor telepon sekolah?\nJawaban: nomor telepon bisa dihubungi melalui 085171000812 dan email melalui info@smktarunawarmadewa.sch.id .",
+   "Pertanyaan: Bagaimana cara menghubungi sekolah?\nJawaban: SMK Taruna Warmadewa berlokasi di Jl. Akasia No. 16 Tanjung Bungkak Denpasar. Anda dapat mengunjungi langsung atau menghubungi  melalui  nomor telepon 085171000812 dan email melalui info@smktarunawarmadewa.sch.id ."
+  ]
+ },
+ {
+  "user_input": "Apakah ada kegiatan ekstrakurikuler?",
+  "response": "Ya, SMK Taruna Warmadewa memiliki beberapa ekstrakurikuler, salah satunya adalah bulu tangkis.",
+  "reference": "Ya, SMK Taruna Warmadewa memiliki beberapa ekstrakurikuler, salah satunya bulu tangkis.",
+  "retrieved_contexts": [
+   "Pertanyaan: Apakah ada kegiatan ekstrakurikuler?\nJawaban: Ya, SMK Taruna Warmadewa memiliki beberapa ekstrakurikuler, Salah satunya adalah bulu tangkis.",
+   "Pertanyaan: Apakah ada lapangan olahraga?\nJawaban: Ya SMK Taruna Warmadewa memiliki lapangan yang luas untuk kegiatan olahraga dan kegiatan siswa lainnya.",
+   "Pertanyaan: Apakah ada kegiatan study tour?\nJawaban: Untuk informasi mengenai program study tour atau kunjungan industri silakan menghubungi bagian kesiswaan."
+  ]
+ }
+]

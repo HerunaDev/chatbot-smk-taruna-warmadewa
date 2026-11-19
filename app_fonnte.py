@@ -13,6 +13,7 @@ import json
 import logging
 import os
 import secrets
+import time
 from datetime import datetime
 from functools import wraps
 from logging.handlers import RotatingFileHandler
@@ -76,9 +77,12 @@ def create_app(engine=None, fonnte=None):
             return fn(*a, **kw)
         return wrapper
 
-    def log_turn(sender, text, resp):
+    def log_turn(sender, text, resp, t_recv=None, t_sent=None):
         conv_log.info(json.dumps({
             'ts': datetime.now().isoformat(timespec='seconds'),
+            'recv': datetime.fromtimestamp(t_recv).isoformat(timespec='milliseconds') if t_recv else None,
+            'sent': datetime.fromtimestamp(t_sent).isoformat(timespec='milliseconds') if t_sent else None,
+            'rt': round(t_sent - t_recv, 3) if t_recv and t_sent else None,
             'from': mask_number(sender),
             'user': text,
             'bot': resp['answer'],
@@ -94,6 +98,7 @@ def create_app(engine=None, fonnte=None):
 
     @app.post('/webhook')
     def webhook():
+        t_recv = time.time()
         supplied = request.args.get('key') or request.headers.get('X-Webhook-Secret', '')
         if not safe_equal(supplied, webhook_secret):
             return jsonify(status='error', message='unauthorized'), 401
@@ -124,9 +129,10 @@ def create_app(engine=None, fonnte=None):
                 memory.add(sender, text, resp['answer'])
 
             sent = fonnte.send_message(sender, resp['answer'])
+            t_sent = time.time()
             if not sent['success']:
                 logger.error("Gagal kirim ke %s: %s", masked, sent['error'])
-            log_turn(sender, text, resp)
+            log_turn(sender, text, resp, t_recv, t_sent)
             return jsonify(status='success'), 200
         except Exception:
             logger.exception("Error di webhook")
