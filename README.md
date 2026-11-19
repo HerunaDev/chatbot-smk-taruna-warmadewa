@@ -1,0 +1,63 @@
+# Chatbot SMK Taruna Warmadewa (RAG + Fonnte)
+
+WhatsApp (Fonnte) -> Flask webhook -> RAG (embedding + LLM via aivene) -> balasan.
+
+## Setup
+```bash
+pip install -r requirements.txt
+copy .env.example .env      # isi semua nilai, termasuk WEBHOOK_SECRET
+python app_fonnte.py        # server waitress di 127.0.0.1:5000
+python chat_cli.py          # tes di terminal tanpa WhatsApp
+pytest                      # tes offline (tanpa API)
+```
+
+## Fonnte
+Webhook URL: `https://<ngrok-url>/webhook?key=<WEBHOOK_SECRET>`
+
+## Endpoint
+| Endpoint | Auth |
+|---|---|
+| `POST /webhook` | `?key=` atau header `X-Webhook-Secret` |
+| `POST /test` `{"query": "..."}` | header `X-API-Key` (ADMIN_API_KEY) |
+| `GET /stats` | header `X-API-Key` |
+| `/admin/*` | login `ADMIN_PASSWORD` (session + CSRF), lokal saja |
+
+## Alur
+1. Sapaan/basa-basi -> dibalas langsung (tanpa API).
+2. Pesan lanjutan pendek + riwayat (3 giliran, 30 menit) -> ditulis ulang jadi pertanyaan mandiri.
+3. Retrieval: max cosine(Kategori, Pertanyaan) + lexical floor + number match, threshold `SIMILARITY_THRESHOLD` (0.5).
+4. LLM menjawab hanya dari konteks; gagal -> pesan error (status `error`).
+
+## Knowledge Base Manager (dashboard admin)
+Buka `http://localhost:5000/admin/knowledge-base`, login dengan `ADMIN_PASSWORD` dari `.env`.
+Dashboard hanya bisa dibuka lokal; request lewat ngrok (header `X-Forwarded-*`) ditolak.
+Tampilan: `templates/admin_kb.html` + `static/admin/{admin.css,admin.js,icons.js,fonts/}` (tanpa CDN, jalan offline).
+
+| Fitur | Keterangan |
+|---|---|
+| Tambah / Edit | Edit membuat versi baru (Versi+1); versi lama jadi NONAKTIF tapi tetap tersimpan |
+| Alasan perubahan | Kolom opsional `Alasan` di CSV; tampil di riwayat. Tidak ada "siapa" (lihat batasan) |
+| Nonaktifkan / Aktifkan | Soft delete; bisa disertai alasan |
+| Riwayat + Bandingkan | Linimasa versi; bandingkan dua versi (diff kata per kata) |
+| Pulihkan versi | Isi versi lama disalin jadi versi BARU; riwayat tidak ditulis ulang |
+| Cek versi | Dua tab mengedit entri yang sama: yang kedua ditolak (409) dan ditawari muat ulang |
+| Uji chatbot | Ketik pertanyaan, lihat entri yang diambil + skor + ambang (opsional dengan jawaban LLM) |
+| Belum terjawab | Pertanyaan `no_match` dari `logs/conversations.jsonl`, dikelompokkan; "Tambah ke KB" / "Abaikan" |
+| Import CSV | Pratinjau dulu (baru / diperbarui / tidak berubah / error), baru diterapkan |
+| Export CSV | Seluruh riwayat |
+| Sinkronkan | Embed hanya entri yang berubah (cepat, hemat kuota) |
+| Rebuild penuh | Embed ulang semua entri dari nol (memakai kuota API; ada konfirmasi) |
+
+Chatbot hanya memakai baris `AKTIF`. Setiap perubahan otomatis memperbarui engine tanpa restart;
+yang di-embed ulang hanya teks yang berubah (cache per-teks di `kb_embeddings_cache.npz`).
+Jika API embedding gagal, data tetap tersimpan, engine lama tetap melayani, status cache "Perlu sinkron"
+dan bisa diulang lewat tombol Sinkronkan. Cadangan 1 langkah otomatis: `<file>.csv.bak`.
+
+Kategori baru tidak perlu mengubah kode: kata kunci kategori diturunkan otomatis dari pertanyaan di kategori itu
+(`derive_expansions` di `rag_engine.py`). `ACRONYM_EXPANSIONS` tetap dipakai untuk kategori bawaan.
+Kolom `Alasan` ditambahkan otomatis ke CSV lama pada penyimpanan pertama.
+
+Tes: `pytest` (offline). Tes klik-per-tombol di browser ada di `docs/CATATAN_SKRIPSI.md` (daftar periksa).
+
+## Log
+`logs/conversations.jsonl` (rotasi 5 MB x 3). Nomor di-mask; isi pesan tetap tersimpan.

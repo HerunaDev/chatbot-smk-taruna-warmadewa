@@ -1,0 +1,10 @@
+# Install: pip install -r requirements.txt
+pandas>=2.0,<3
+numpy>=1.24,<3
+openai>=1.0,<3
+Flask>=3.1,<4
+python-dotenv>=1.0,<2
+requests>=2.31,<3
+waitress>=3.0,<4
+
+# Dev/test: pip install pytest

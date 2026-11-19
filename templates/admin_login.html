@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk · Knowledge Base Manager</title>
+<link rel="stylesheet" href="/static/admin/admin.css">
+<style>
+body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
+.hero{background:radial-gradient(120% 90% at 0% 0%,#2a2090 0%,#13163a 62%);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.hero .brand{padding:0}.hero h2{font-size:34px;line-height:1.15;letter-spacing:-.03em;font-weight:700;max-width:15ch;margin:0 0 14px}
+.hero p{color:#b8bde0;max-width:42ch;line-height:1.6;margin:0}
+.hero ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px;color:#d9dcf3}
+.hero li{display:flex;gap:11px;align-items:center}.hero li svg{color:#8f84ee}
+.pane{display:grid;place-items:center;padding:32px}
+form{width:min(380px,100%);display:grid;gap:16px}
+form h1{font-size:24px;letter-spacing:-.02em;margin:0}form p.l{color:var(--mut);margin:-8px 0 4px}
+@media (max-width:860px){body{grid-template-columns:1fr}.hero{display:none}}
+</style></head><body>
+<section class="hero">
+  <div class="brand"><div class="mark">TW</div><div><b>Taruna Warmadewa</b><small>Admin chatbot</small></div></div>
+  <div><h2>Jaga jawaban chatbot tetap benar.</h2>
+  <p>Ubah, telusuri, dan pulihkan jawaban yang dipakai chatbot WhatsApp sekolah.</p>
+  <ul><li><svg class="i" data-i="history"></svg>Setiap perubahan tersimpan sebagai versi</li>
+  <li><svg class="i" data-i="flask-conical"></svg>Uji jawaban tanpa membuka WhatsApp</li>
+  <li><svg class="i" data-i="inbox"></svg>Lihat pertanyaan yang belum terjawab</li></ul></div>
+  <small style="color:#7d84bd">SMK Taruna Warmadewa · Denpasar</small>
+</section>
+<section class="pane">
+<form method="post" action="/admin/login">
+  <h1>Masuk</h1><p class="l">Gunakan password admin yang diatur di server.</p>
+  {% if error %}<div class="banner bad" role="alert">{{ error }}</div>{% endif %}
+  <label class="f">Password<input type="password" name="password" autofocus required autocomplete="current-password"></label>
+  <button class="btn primary">Masuk</button>
+</form></section>
+<script nonce="{{ nonce }}" src="/static/admin/icons.js"></script>
+<script nonce="{{ nonce }}">document.querySelectorAll('[data-i]').forEach(function(s){s.setAttribute('viewBox','0 0 24 24');s.innerHTML=ICONS[s.dataset.i]||''})</script>
+</body></html>
