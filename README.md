@@ -25,8 +25,19 @@ Webhook URL: `https://<ngrok-url>/webhook?key=<WEBHOOK_SECRET>`
 ## Alur
 1. Sapaan/basa-basi -> dibalas langsung (tanpa API).
 2. Pesan lanjutan pendek + riwayat (3 giliran, 30 menit) -> ditulis ulang jadi pertanyaan mandiri.
-3. Retrieval: max cosine(Kategori, Pertanyaan) + lexical floor + number match, threshold `SIMILARITY_THRESHOLD` (0.5).
-4. LLM menjawab hanya dari konteks; gagal -> pesan error (status `error`).
+3. Retrieval: skor entri = max cosine(Kategori, Pertanyaan + Variasi) + lexical floor + number match, threshold `SIMILARITY_THRESHOLD` (**0.75**). Tiga entri teratas yang lolos jadi konteks; tidak ada yang lolos -> pesan fallback (status `no_match`).
+4. LLM menjawab hanya dari konteks; bila konteks tidak memuat jawaban, LLM membalas "Maaf, saya belum menemukan informasi ..." dan sistem memperlakukannya sebagai fallback (`no_match`). API gagal -> pesan error (status `error`).
+5. Token embedding/LLM dan estimasi biaya dihitung per permintaan dan dikembalikan bersama jawaban.
+
+## Parameter utama
+| Parameter | Nilai |
+|---|---|
+| Embedding | `text-embedding-3-large` (aivene), batch 64, retry 3x (1, 2, 4 detik) |
+| LLM | `gemini-2.5-flash-lite`, temperature 0,2, max tokens 500, timeout 20 detik + 1 retry |
+| Rewrite pertanyaan lanjutan | temperature 0, maks 80 token |
+| Threshold | 0.75 (lexical floor = threshold + 0.05) |
+| Konteks | 3 entri teratas |
+| Rate limit | 10 pesan/menit per nomor |
 
 ## Knowledge Base Manager (dashboard admin)
 Buka `http://localhost:5000/admin/knowledge-base`, login dengan `ADMIN_PASSWORD` dari `.env`.
@@ -36,6 +47,7 @@ Tampilan: `templates/admin_kb.html` + `static/admin/{admin.css,admin.js,icons.js
 | Fitur | Keterangan |
 |---|---|
 | Tambah / Edit | Edit membuat versi baru (Versi+1); versi lama jadi NONAKTIF tapi tetap tersimpan |
+| Variasi pertanyaan | Kolom `Variasi` (satu variasi per baris di form, maks 30 per entri; di CSV dipisah tanda garis tegak). Ikut di-embed agar bahasa sehari-hari dikenali tanpa menurunkan threshold |
 | Alasan perubahan | Kolom opsional `Alasan` di CSV; tampil di riwayat. Tidak ada "siapa" (lihat batasan) |
 | Nonaktifkan / Aktifkan | Soft delete; bisa disertai alasan |
 | Riwayat + Bandingkan | Linimasa versi; bandingkan dua versi (diff kata per kata) |
@@ -48,6 +60,7 @@ Tampilan: `templates/admin_kb.html` + `static/admin/{admin.css,admin.js,icons.js
 | Sinkronkan | Embed hanya entri yang berubah (cepat, hemat kuota) |
 | Rebuild penuh | Embed ulang semua entri dari nol (memakai kuota API; ada konfirmasi) |
 
+CSV knowledge base kini 9 kolom (termasuk `Variasi`). Teks yang di-embed: Pertanyaan, Variasi, dan Kategori (sekitar 2.122 teks untuk 100 entri dengan 2.012 variasi); Jawaban tidak.
 Chatbot hanya memakai baris `AKTIF`. Setiap perubahan otomatis memperbarui engine tanpa restart;
 yang di-embed ulang hanya teks yang berubah (cache per-teks di `kb_embeddings_cache.npz`).
 Jika API embedding gagal, data tetap tersimpan, engine lama tetap melayani, status cache "Perlu sinkron"
@@ -57,7 +70,7 @@ Kategori baru tidak perlu mengubah kode: kata kunci kategori diturunkan otomatis
 (`derive_expansions` di `rag_engine.py`). `ACRONYM_EXPANSIONS` tetap dipakai untuk kategori bawaan.
 Kolom `Alasan` ditambahkan otomatis ke CSV lama pada penyimpanan pertama.
 
-Tes: `pytest` (offline). Tes klik-per-tombol di browser ada di `docs/CATATAN_SKRIPSI.md` (daftar periksa).
+Tes: `pytest` (offline). Pengujian skripsi (Cosine 200 soal, Ground Truth/RAGAS/GCR 100 soal, performa, black box, UAT) memakai threshold 0.75. Tes klik-per-tombol di browser ada di `docs/CATATAN_SKRIPSI.md` (daftar periksa).
 
 ## Log
 `logs/conversations.jsonl` (rotasi 5 MB x 3). Nomor di-mask; isi pesan tetap tersimpan.
