@@ -4,7 +4,7 @@ RAG Engine v7
 Embedding  : aivene API (text-embedding-3-large)
 Generation : aivene API (gemini-2.5-flash-lite)
 Retrieval  : max cosine (Kategori, Pertanyaan + Variasi) + lexical floor + number match
-Threshold  : SIMILARITY_THRESHOLD (default 0.5)
+Threshold  : SIMILARITY_THRESHOLD (default 0.75)
 """
 
 import hashlib
@@ -144,9 +144,8 @@ class RAGEngine:
         self.embedding_model = os.getenv('EMBEDDING_MODEL', 'text-embedding-3-large')
         self.generation_model = os.getenv('GENERATION_MODEL', 'gemini-2.5-flash-lite')
         self.temperature = float(os.getenv('TEMPERATURE', 0.2))
-        self.threshold = float(os.getenv('SIMILARITY_THRESHOLD', 0.5))
+        self.threshold = float(os.getenv('SIMILARITY_THRESHOLD', 0.75))
         self.max_query_chars = int(os.getenv('MAX_QUERY_CHARS', 500))
-        self.rewrite_max_words = 7
 
         if client is None:
             api_key = os.getenv('AIVENE_API_KEY')
@@ -389,32 +388,6 @@ class RAGEngine:
             out.append(d)
         return out
 
-    # ── Query rewrite (konteks percakapan) ────────────────────
-
-    def rewrite_query(self, query, history):
-        """Ubah pertanyaan lanjutan ("kalau perhotelan?") jadi pertanyaan mandiri."""
-        if not history or len(query.split()) > self.rewrite_max_words:
-            return query
-        convo = "\n".join(f"User: {q}\nBot: {a[:300]}" for q, a in history[-3:])
-        try:
-            r = self.client.chat.completions.create(
-                model=self.generation_model,
-                messages=[
-                    {"role": "system", "content": (
-                        "Tulis ulang PERTANYAAN TERAKHIR menjadi satu pertanyaan mandiri "
-                        "(bahasa Indonesia) memakai konteks riwayat jika perlu. Jika sudah mandiri, "
-                        "kembalikan apa adanya. Keluarkan HANYA pertanyaannya, tanpa penjelasan.")},
-                    {"role": "user", "content": f"RIWAYAT:\n{convo}\n\nPERTANYAAN TERAKHIR: {query}"},
-                ],
-                temperature=0, max_tokens=80,
-            )
-            self._track('llm', r)
-            out = (r.choices[0].message.content or "").strip().strip('"')
-            return out if 0 < len(out) <= 300 else query
-        except Exception as e:
-            logger.warning("Rewrite gagal, pakai query asli: %s", e)
-            return query
-
     # ── Generation ────────────────────────────────────────────
 
     def generate(self, query, docs):
@@ -469,8 +442,7 @@ class RAGEngine:
         if reply:
             return {**base, 'status': 'smalltalk', 'answer': reply}
 
-        standalone = self.rewrite_query(query, history)
-        base['query_used'] = standalone
+        standalone = query  # tanpa memori percakapan: history diabaikan
         try:
             docs = self.retrieve(standalone)
         except EmbeddingError as e:
