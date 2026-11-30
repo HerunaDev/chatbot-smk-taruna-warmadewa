@@ -1,0 +1,201 @@
+﻿threshold,pertanyaan,id_benar,skor_sebelumnya
+0.75,Apa saja kegiatan ekstrakurikuler yang ditawarkan SMK Taruna Warmadewa?,001,0.7728
+0.75,Apa saja kompetensi yang diajarkan di jurusan Perhotelan SMK Taruna Warmadewa?,001,0.7538
+0.75,Apa saja kegiatan ekstrakurikuler yang ada di SMK Taruna Warmadewa?,002,0.7578
+0.75,Apa saja kegiatan ekstrakurikuler yang ditawarkan oleh SMK Taruna Warmadewa?,003,0.777
+0.75,Bagaimana prospek kerja lulusan jurusan DKV dari SMK Taruna Warmadewa?,003,0.793
+0.75,Bagaimana struktur organisasi di SMK Taruna Warmadewa?,004,0.7779
+0.75,Siapa saja dewan guru di SMK Taruna Warmadewa?,004,0.7834
+0.75,Di mana saja lokasi praktik kerja lapangan (PKL) yang biasa diikuti siswa perhotelan?,005,0.7797
+0.75,Jelaskan profil singkat SMK Taruna Warmadewa.,001,0.7998
+0.75,Informasi apa saja yang tersedia mengenai profil sekolah SMK Taruna Warmadewa?,006,0.7906
+0.75,Apa saja kegiatan ekstrakurikuler yang tersedia untuk siswa SMK Taruna Warmadewa?,001,0.7663
+0.75,Apa peran alumni SMK Taruna Warmadewa di dunia kerja?,001,0.781
+0.75,Bagaimana prospek karir lulusan DKV SMK Taruna Warmadewa?,002,0.7594
+0.75,Bagaimana lingkungan belajar di SMK Taruna Warmadewa?,002,0.7702
+0.75,Tentang profil SMK Taruna Warmadewa?,003,0.766
+0.75,Lowongan kerja lulusan SMK Taruna Warmadewa?,003,0.79
+0.75,Bagaimana struktur organisasi SMK Taruna Warmadewa?,004,0.792
+0.75,Fasilitas apa saja yang tersedia untuk jurusan Perhotelan di SMK Taruna Warmadewa?,005,0.7923
+0.75,Apa saja kegiatan ekstrakurikuler yang ditawarkan di SMK Taruna Warmadewa?,005,0.7754
+0.75,Apa saja kegiatan ekstrakurikuler di SMK Taruna Warmadewa?,006,0.7524
+0.75,Bagaimana cara SMK Taruna Warmadewa mempersiapkan siswanya untuk dunia kerja?,006,0.763
+0.75,Apakah ada ekstrakurikuler yang relevan dengan jurusan DKV di sana?,007,0.7538
+0.75,Apakah ada program magang untuk siswa DKV?,010,0.7727
+0.75,Jelaskan ruang lingkup karir lulusan DKV.,011,0.7508
+0.75,Bagaimana proses pembelajaran di jurusan Desain Komunikasi Visual?,011,0.7514
+0.75,Bagaimana prospek lulusan perhotelan di masa depan?,014,0.7881
+0.75,Apakah ada program magang yang tersedia untuk siswa SMK DKV?,014,0.7626
+0.75,Sebutkan beberapa jenis pekerjaan yang bisa ditekuni lulusan Perhotelan.,016,0.762
+0.75,Apa perbedaan antara jurusan Perhotelan dan Pariwisata?,016,0.7507
+0.75,Apa saja bidang pekerjaan yang tersedia bagi lulusan SMK Perhotelan?,017,0.761
+0.75,Apa saja mata pelajaran yang paling diminati di jurusan Perhotelan?,018,0.794
+0.75,Apa saja mata kuliah pilihan di semester awal DKV?,019,0.7736
+0.75,Kegiatan ekstrakurikuler apa saja yang tersedia untuk siswa SMK Taruna Warmadewa?,019,0.7734
+0.75,Bagaimana kurikulum DKV di kelas XI dibandingkan dengan kelas XII?,021,0.7504
+0.75,Apa saja perangkat lunak desain yang umum diajarkan di SMK DKV?,021,0.7942
+0.75,Apa saja kegiatan ekstrakurikuler yang tersedia di SMK Taruna Warmadewa?,022,0.7645
+0.75,Keterampilan apa saja yang penting dikuasai siswa SMK Perhotelan?,023,0.7879
+0.75,Bagaimana prospek kerja lulusan SMK Perhotelan di industri pariwisata?,023,0.7896
+0.75,Apa saja mata pelajaran pilihan yang tersedia untuk jurusan Perhotelan di SMK Taruna Warmadewa?,024,0.7992
+0.75,Apa saja syarat masuk untuk jurusan DKV di SMK Taruna Warmadewa?,024,0.7725
+0.75,Apa saja jenis-jenis pekerjaan yang bisa digeluti lulusan DKV setelah memahami dasar-dasarnya?,025,0.7927
+0.75,Jelaskan fungsi utama dari sebuah desain brief dalam proyek kreatif.,027,0.7767
+0.75,Apa saja elemen penting yang harus disertakan dalam sebuah desain brief agar efektif?,027,0.7885
+0.75,Apa yang dimaksud dengan industri kreatif dan peran lulusan DKV di dalamnya?,028,0.7831
+0.75,Bagaimana cara memilih perangkat lunak desain yang tepat untuk kebutuhan DKV?,029,0.7575
+0.75,Apakah ada fasilitas penunjang karir bagi lulusan SMK Taruna Warmadewa?,034,0.7994
+0.75,Apa saja peluang karir yang menjanjikan setelah menempuh pendidikan di SMK Taruna Warmadewa?,034,0.7994
+"0.75,""Selain lab, apa saja sarana penunjang pembelajaran di SMK Taruna Warmadewa?"",035,0.7824"
+0.75,Bagaimana fasilitas praktik di jurusan Perhotelan SMK Taruna Warmadewa?,035,0.768
+0.75,Apakah siswa Perhotelan memiliki kesempatan praktik di restoran luar sekolah?,038,0.78
+0.80,Apa saja tahun-tahun penting dalam sejarah berdirinya SMK Taruna Warmadewa?,002,0.8378
+0.80,Program studi apa saja yang pertama kali dibuka di SMK Taruna Warmadewa saat didirikan?,002,0.8237
+0.80,Bagaimana cara menuju kampus SMK Taruna Warmadewa?,003,0.8295
+0.80,Jelaskan tentang visi misi SMK Taruna Warmadewa secara umum.,005,0.8447
+0.80,Bagaimana SMK Taruna Warmadewa mengimplementasikan visinya dalam kegiatan belajar mengajar?,005,0.8025
+0.80,Apa saja program unggulan yang ditawarkan oleh SMK Taruna Warmadewa?,006,0.8461
+0.80,Apakah ada jurusan lain selain DKV dan Perhotelan di SMK Taruna Warmadewa?,007,0.8291
+0.80,Bagaimana sistem penerimaan siswa baru di SMK Taruna Warmadewa?,007,0.8098
+0.80,Apa saja kriteria kelulusan untuk siswa SMK Taruna Warmadewa?,008,0.8453
+0.80,Sekolah ini punya berapa jurusan?,010,0.8458
+0.80,Apakah SMK Taruna Warmadewa menawarkan jurusan selain yang umum?,010,0.8363
+"0.80,""Selain perhotelan, jurusan apa lagi yang ada di SMK Taruna Warmadewa?"",011,0.8209"
+0.80,Apa saja software yang umum digunakan dalam DKV?,012,0.8379
+0.80,Bagaimana prospek karir lulusan DKV di industri kreatif?,012,0.8326
+0.80,Apakah ada jalur karir spesifik yang menjanjikan setelah lulus DKV?,014,0.8018
+0.80,Jelaskan apa saja mata pelajaran yang diajarkan di program studi Perhotelan.,015,0.8161
+0.80,Bagaimana prospek karir lulusan perhotelan?,016,0.8455
+0.80,Apa saja mata pelajaran utama di SMK Taruna Warmadewa jurusan Perhotelan?,018,0.8162
+0.80,Bagaimana prospek karir setelah menyelesaikan pendidikan di DKV?,019,0.8111
+0.80,Tingkatan kelas apa saja yang ada di SMK Taruna Warmadewa?,019,0.8371
+0.80,Adakah mata pelajaran praktik tambahan untuk jurusan Perhotelan di kelas XI?,020,0.829
+0.80,Apa saja mata pelajaran teori dan konsep desain yang diajarkan di kelas XII DKV?,021,0.822
+0.80,Apa saja kompetensi yang harus dikuasai siswa kelas X Perhotelan?,022,0.8187
+0.80,Apa saja peluang kerja bagi lulusan Perhotelan setelah lulus?,022,0.813
+0.80,Materi apa saja yang diajarkan di mata pelajaran Tata Boga untuk kelas XI Perhotelan?,023,0.8157
+0.80,Bagaimana kurikulum praktik di kelas XII Perhotelan?,024,0.8141
+0.80,Keterampilan apa yang paling ditekankan pada siswa kelas XII DKV?,024,0.8102
+0.80,Apa saja software desain yang umum diajarkan untuk siswa DKV?,028,0.843
+0.80,Apa saja peluang karir setelah lulus dari jurusan Perhotelan?,028,0.8204
+0.80,Keterampilan apa saja yang diajarkan dalam jurusan DKV yang bisa relevan dengan dunia kerja?,031,0.8065
+0.80,Apa saja mata pelajaran wajib di jurusan Perhotelan?,032,0.8256
+0.80,Peluang karir apa saja yang tersedia bagi lulusan DKV?,032,0.8192
+0.80,Apakah SMK Taruna Warmadewa memiliki asrama yang nyaman untuk siswa?,034,0.843
+0.80,Bagaimana sarana dan prasarana di SMK Taruna Warmadewa untuk mendukung praktik siswa?,035,0.8247
+0.80,Apa saja keunggulan jurusan DKV di SMK Taruna Warmadewa dibandingkan sekolah lain?,035,0.8072
+0.80,Apakah ada unit usaha hotel yang dikelola langsung oleh sekolah untuk keperluan praktik?,036,0.812
+0.80,Prospek karir lulusan SMK Taruna Warmadewa setelah lulus?,037,0.8446
+0.80,Bagaimana proses pendaftaran siswa baru di SMK Taruna Warmadewa?,037,0.8213
+0.80,Bagaimana jenjang karir lulusan SMK Taruna Warmadewa?,038,0.8477
+0.80,Apakah ada fasilitas untuk kegiatan ekstrakurikuler non-olahraga?,039,0.8154
+0.80,Bagaimana cara mendaftar beasiswa di SMK Taruna Warmadewa?,039,0.8293
+0.80,Apakah ada biaya pendaftaran yang perlu dibayarkan?,041,0.8275
+0.80,Kurikulum seperti apa yang diterapkan di SMK Taruna Warmadewa?,041,0.8237
+0.80,Bagaimana prospek kerja lulusan DKV setelah tamat?,042,0.8335
+0.80,Apakah ada beasiswa yang tersedia untuk membantu biaya pendidikan?,043,0.8102
+0.80,Apa saja komponen biaya pendidikan di SMK Taruna Warmadewa?,044,0.8493
+0.80,Bagaimana sistem pembayaran biaya sekolah per semester di SMK Taruna Warmadewa?,044,0.8438
+0.80,Bagaimana sistem pembayaran biaya pendidikan di SMK Taruna Warmadewa?,045,0.8063
+0.80,Bagaimana prospek karir lulusan jurusan Perhotelan di pasar kerja global?,046,0.8368
+0.80,Adakah program keringanan biaya sekolah di SMK Taruna Warmadewa?,047,0.8153
+0.85,Apa saja visi dan misi awal saat SMK Taruna Warmadewa didirikan?,002,0.8542
+0.85,Apa saja jurusan yang ditawarkan di SMK Taruna Warmadewa dan sejak kapan?,002,0.8592
+0.85,Lokasi persis kampus SMK Taruna Warmadewa di mana ya?,003,0.883
+0.85,Apakah SMK Taruna Warmadewa memiliki program magang untuk lulusannya?,003,0.8953
+0.85,Siapa saja jajaran pimpinan di SMK Taruna Warmadewa?,004,0.8675
+0.85,Bagaimana sejarah berdirinya SMK Taruna Warmadewa?,006,0.8534
+0.85,Apa saja kegiatan ekstrakurikuler yang ditawarkan?,006,0.8649
+0.85,Apakah ada program beasiswa untuk siswa SMK Taruna Warmadewa?,007,0.8722
+0.85,Bagaimana jadwal praktik di jurusan Perhotelan?,008,0.8606
+0.85,Fasilitas apa saja yang tersedia di sekolah?,008,0.885
+0.85,Di mana lokasi SMK Taruna Warmadewa dan bagaimana cara mendaftar?,010,0.868
+0.85,Ada informasi tentang beasiswa di SMK Taruna Warmadewa?,010,0.8722
+0.85,Bagaimana prospek karir lulusan DKV?,012,0.8554
+0.85,Bagaimana kurikulum di jurusan Perhotelan?,012,0.8596
+0.85,Apa saja mata pelajaran utama di jurusan DKV?,013,0.8714
+0.85,Apa saja prospek karir lulusan Perhotelan?,015,0.86
+0.85,Bagaimana peluang karir lulusan perhotelan di luar negeri?,017,0.88
+0.85,Bagaimana kurikulum di kelas XI untuk program studi DKV?,020,0.857
+0.85,Sebutkan mata pelajaran wajib untuk siswa kelas XII DKV.,021,0.8886
+0.85,Apa saja mata pelajaran pilihan yang tersedia untuk jurusan DKV di kelas XII?,021,0.8921
+0.85,Sebutkan mata pelajaran wajib untuk siswa kelas X jurusan Perhotelan.,022,0.8734
+0.85,Apakah ada mata pelajaran pilihan di kelas X Perhotelan?,022,0.8711
+0.85,Apa saja pilihan mata pelajaran produktif untuk siswa kelas XI Perhotelan?,023,0.8938
+0.85,Bagaimana sistem seleksi masuk di SMK Taruna Warmadewa?,024,0.88
+0.85,Jelaskan ruang lingkup mata pelajaran Food and Beverage Services.,033,0.8706
+"0.85,""Selain lab, fasilitas apa saja yang tersedia untuk menunjang pembelajaran di SMK Taruna Warmadewa?"",035,0.8554"
+0.85,Bagaimana prospek karir lulusan jurusan Perhotelan di industri pariwisata?,039,0.8524
+0.85,Informasi pendaftaran tahun ajaran baru SMK Taruna Warmadewa?,040,0.853
+0.85,Persyaratan umum untuk mendaftar di SMK Taruna Warmadewa?,040,0.892
+0.85,Apa saja syarat pendaftaran di SMK Taruna Warmadewa?,041,0.8998
+0.85,Apakah ada informasi mengenai kegiatan ekstrakurikuler di sekolah ini?,043,0.8593
+0.85,Apakah ada program beasiswa untuk calon siswa SMK Taruna Warmadewa?,044,0.8722
+0.85,Fasilitas apa saja yang tersedia di SMK Taruna Warmadewa untuk praktik siswa?,044,0.8843
+0.85,Bagaimana cara mendaftar di SMK Taruna Warmadewa tahun ajaran depan?,046,0.8982
+0.85,Bagaimana proses pendaftaran di SMK Taruna Warmadewa?,048,0.8891
+0.85,Apakah ada beasiswa untuk siswa SMK Taruna Warmadewa?,048,0.8837
+0.85,Bagaimana cara menuju SMK Taruna Warmadewa?,049,0.8575
+0.85,Apakah ada peta lokasi SMK Taruna Warmadewa?,049,0.8535
+0.85,Kurikulum apa saja yang diajarkan di SMK Taruna Warmadewa?,050,0.8786
+0.85,Bagaimana status akreditasi SMK Taruna Warmadewa?,051,0.8955
+0.85,Apakah ada program beasiswa bagi siswa berprestasi di SMK Taruna Warmadewa?,051,0.8678
+0.85,Apa saja mata pelajaran produktif yang diajarkan di jurusan DKV?,053,0.8696
+0.85,Apa saja prinsip dasar yang dipegang teguh oleh SMK Taruna Warmadewa?,054,0.8884
+0.85,Bagaimana prinsip Tri Hita Karana diterapkan dalam kegiatan sehari-hari di SMK Taruna Warmadewa?,056,0.8595
+0.85,Jelaskan konsep Sapta Bayu dalam konteks SMKN Taruna Warmadewa.,057,0.8579
+0.85,Apa saja mata pelajaran praktik yang diajarkan di jurusan DKV?,059,0.8523
+0.85,Bagaimana proses pendaftaran calon siswa di SMK Taruna Warmadewa?,061,0.8552
+0.85,Apakah SMK Taruna Warmadewa memiliki program beasiswa untuk siswa berprestasi?,061,0.8836
+0.85,Bahasa asing apa saja yang umum diajarkan untuk siswa SMK Perhotelan?,062,0.8696
+0.85,Bagaimana sistem pembelajaran di jurusan DKV?,063,0.8503
+0.90,Apa saja program studi yang ditawarkan di SMK Taruna Warmadewa?,001,0.914
+0.90,Fasilitas apa saja yang tersedia di SMK Taruna Warmadewa untuk mendukung pembelajaran?,001,0.9184
+0.90,Apakah SMK Taruna Warmadewa memiliki program beasiswa?,002,0.9079
+0.90,Jalan apa lokasi SMK Taruna Warmadewa?,003,0.9206
+0.90,Apa saja fasilitas yang ada di SMK Taruna Warmadewa?,003,0.9785
+0.90,Fasilitas apa saja yang tersedia di SMK Taruna Warmadewa?,004,0.9616
+0.90,Bagaimana cara mendaftar di SMK Taruna Warmadewa?,004,0.9296
+0.90,Apa saja visi misi SMK Taruna Warmadewa?,006,0.942
+0.90,Apa saja nilai-nilai yang dipegang teguh oleh SMK Taruna Warmadewa?,006,0.919
+0.90,Apa saja program studi yang ditawarkan oleh SMK Taruna Warmadewa?,007,0.913
+0.90,Di mana lokasi SMK Taruna Warmadewa?,007,0.9555
+0.90,Apa saja mata pelajaran yang diajarkan di jurusan DKV?,008,0.925
+0.90,Apa saja fasilitas yang tersedia di SMK Taruna Warmadewa untuk mendukung kegiatan belajar mengajar?,008,0.925
+0.90,Bagaimana cara mendaftar menjadi siswa di SMK Taruna Warmadewa?,009,0.9097
+0.90,Apa saja jurusan yang ditawarkan di SMK Taruna Warmadewa?,010,0.9553
+0.90,Apakah ada informasi tentang biaya kuliah di SMK Taruna Warmadewa?,010,0.9147
+0.90,Bagaimana cara mendaftar ke SMK Taruna Warmadewa?,020,0.9309
+0.90,Berapa biaya SPP di SMK Taruna Warmadewa?,034,0.9159
+0.90,Kapan dibuka kesempatan untuk mendaftar ke SMK Taruna Warmadewa?,040,0.9049
+0.90,Bagaimana prospek karir lulusan jurusan Perhotelan?,041,0.9045
+0.90,Apakah ada kegiatan ekstrakurikuler yang bisa diikuti siswa?,041,0.9056
+0.90,Di mana lokasi kampus SMK Taruna Warmadewa?,043,0.9189
+0.90,Apa saja jurusan yang tersedia di SMK Taruna Warmadewa?,044,0.9647
+0.90,Fasilitas apa saja yang dimiliki SMK Taruna Warmadewa?,044,0.9637
+0.90,Berapa biaya pendaftaran masuk SMK Taruna Warmadewa?,045,0.9186
+0.90,Nomor telepon kantor SMK Taruna Warmadewa berapa ya?,048,0.9161
+0.90,Gimana sih alamat lengkap SMK Taruna Warmadewa?,049,0.9187
+0.90,Nomor telepon sekolah SMK Taruna Warmadewa berapa?,049,0.9408
+0.90,Berapa biaya pendaftaran untuk masuk SMK Taruna Warmadewa?,051,0.9264
+0.90,Bagaimana nilai-nilai utama yang dijunjung oleh SMK Taruna Warmadewa?,054,0.902
+0.90,Fasilitas apa saja yang tersedia di SMK Taruna Warmadewa untuk mendukung kegiatan siswa?,055,0.9173
+0.90,Apakah SMK Taruna Warmadewa memiliki program magang kerja?,068,0.9039
+0.90,Apa keunggulan SMK Taruna Warmadewa dibandingkan sekolah lain?,070,0.9574
+0.90,Bagaimana cara mendaftar menjadi siswa SMK Taruna Warmadewa?,071,0.913
+0.90,Apa saja prospek karir setelah lulus dari jurusan DKV?,073,0.9054
+0.90,Bagaimana prosedur pendaftaran untuk siswa baru?,075,0.9072
+0.90,Apa saja keunggulan SMK Taruna Warmadewa yang membuat sekolah ini diminati?,078,0.9461
+0.90,Kurikulum apa saja yang diajarkan di jurusan DKV?,080,0.9171
+0.90,Apa saja mata pelajaran yang umum diajarkan di jurusan DKV?,082,0.9008
+0.90,Bagaimana prospek kerja lulusan jurusan DKV setelah selesai sekolah?,084,0.9005
+0.90,Apa saja jurusan yang ada di SMK Taruna Warmadewa?,094,0.977
+0.90,Informasi mengenai persyaratan masuk SMK Taruna Warmadewa?,094,0.911
+0.90,Syarat pendaftaran untuk masuk ke SMK Taruna Warmadewa?,002,0.9189
+0.90,Bagaimana prospek kerja lulusan jurusan DKV?,009,0.931
+0.90,Apa saja mata pelajaran pilihan yang bisa diambil oleh siswa kelas X DKV?,019,0.9016
+0.90,Mata pelajaran apa saja yang diajarkan di jurusan Perhotelan kelas X?,019,0.9224
+0.90,Apa saja mata pelajaran pilihan yang tersedia untuk kelas XII DKV?,021,0.938
+0.90,Mata pelajaran apa saja yang umum diambil oleh siswa kelas XII jurusan perhotelan?,021,0.9189
+0.90,Apa saja fasilitas yang dimiliki SMK Taruna Warmadewa?,024,0.9786
+0.90,Apa saja keunggulan sekolah kejuruan seperti SMK Taruna Warmadewa?,035,0.9174

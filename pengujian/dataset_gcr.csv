@@ -1,0 +1,101 @@
+﻿No,Kategori,Sub,Pertanyaan,ID_Harapan
+1,dalam_kb,Profil,Sejak kapan SMK Taruna Warmadewa beroperasi dan apa nama sebelumnya?,002
+2,dalam_kb,Profil,Seperti apa visi yang dimiliki SMK Taruna Warmadewa?,005
+3,dalam_kb,Profil,Apa makna Tri Hita Karana bagi SMK Taruna Warmadewa?,056
+4,dalam_kb,Profil,Nilai karakter Sapta Bayu itu maksudnya apa?,057
+5,dalam_kb,Profil,Mengapa saya harus memilih SMK Taruna Warmadewa dibanding sekolah lain?,070;081
+6,dalam_kb,Jurusan,Ada jurusan apa aja?,007;010
+7,dalam_kb,Jurusan,Berapa banyak jurusan yang ditawarkan SMK Taruna Warmadewa?,007;010
+8,dalam_kb,Jurusan,Program keahlian apa yang bisa saya pilih saat mendaftar?,010;007
+9,dalam_kb,Jurusan,Apakah siswa boleh berpindah ke jurusan lain?,071
+10,dalam_kb,Jurusan,"Kalau merasa salah memilih jurusan, apakah masih bisa diganti?",071
+11,dalam_kb,DKV,Jelaskan apa itu jurusan Desain Komunikasi Visual.,011
+12,dalam_kb,DKV,Aplikasi desain apa yang akan diajarkan kepada siswa DKV?,059;029
+13,dalam_kb,DKV,Apakah siswa DKV harus membeli laptop pribadi?,076
+14,dalam_kb,DKV,Bisakah lulusan DKV membuka bisnis desain sendiri?,060
+15,dalam_kb,DKV,Apakah anak DKV bisa langsung bekerja setelah tamat?,092;014
+16,dalam_kb,Perhotelan,Keterampilan apa yang diajarkan kepada siswa Perhotelan?,016
+17,dalam_kb,Perhotelan,Di mana saja lulusan Perhotelan bisa bekerja?,017
+18,dalam_kb,Perhotelan,Apakah ada ketentuan tinggi badan untuk mendaftar Perhotelan?,083
+19,dalam_kb,Perhotelan,Apakah siswa Perhotelan dilatih memasak?,077
+20,dalam_kb,Perhotelan,"Selain bahasa Inggris, bahasa asing apa lagi yang diajarkan di Perhotelan?",062
+21,dalam_kb,Mata Pelajaran,Mata pelajaran apa saja yang diajarkan di kelas XI jurusan DKV?,020
+22,dalam_kb,Mata Pelajaran,Daftar pelajaran untuk siswa kelas XII Perhotelan apa saja?,024
+23,dalam_kb,Mata Pelajaran,Apa yang dipelajari dalam mata pelajaran Housekeeping?,032
+24,dalam_kb,Mata Pelajaran,Apakah Bahasa Bali menjadi pelajaran di sekolah ini?,090
+25,dalam_kb,Mata Pelajaran,Mata pelajaran Pemasaran Digital isinya tentang apa?,030
+26,dalam_kb,Fasilitas,Fasilitas penunjang apa saja yang dimiliki sekolah?,034
+27,dalam_kb,Fasilitas,Apakah tersedia akses internet nirkabel untuk siswa?,074
+28,dalam_kb,Fasilitas,Apakah sekolah menyediakan perpustakaan untuk siswa?,088
+29,dalam_kb,Fasilitas,Apakah tersedia tempat ibadah bagi siswa muslim?,089
+30,dalam_kb,Fasilitas,Berapa jumlah kamar hotel yang bisa dipakai untuk praktik?,036
+31,dalam_kb,SPMB,Prosedur daftarnya gimana?,041;040
+32,dalam_kb,SPMB,Apa syarat untuk pendaftaran?,042
+33,dalam_kb,SPMB,Apakah calon siswa harus mengikuti tes masuk?,072
+34,dalam_kb,SPMB,Apakah sekolah menerima murid pindahan dari sekolah lain?,084
+35,dalam_kb,SPMB,Apakah kuota untuk siswa baru masih tersedia?,073
+36,dalam_kb,Biaya,Berapa nominal SPP yang harus dibayar setiap bulan?,045;044
+37,dalam_kb,Biaya,Apakah ada beasiswa untuk siswa berprestasi?,047
+38,dalam_kb,Biaya,Apakah SPP boleh dibayar secara bertahap?,085
+39,dalam_kb,Biaya,"Selain SPP, ada pungutan apa lagi yang harus dibayar?",046
+40,dalam_kb,Biaya,Apakah ada biaya pendaftaran?,043
+41,dalam_kb,Kontak,Lewat nomor apa saya bisa menghubungi Tata Usaha?,048;099
+42,dalam_kb,Kontak,Apa alamat email resmi sekolah?,099;048
+43,dalam_kb,Kontak,Sekolah ini terletak di bagian kota mana?,049;003
+44,dalam_kb,Kontak,Apakah orang tua boleh datang melihat sekolah secara langsung?,050
+45,dalam_kb,Kontak,Pukul berapa saya boleh berkunjung ke sekolah?,050
+46,dalam_kb,Umum,Apakah sekolah ini sekolah negeri atau swasta?,051
+47,dalam_kb,Umum,Berapa tahun siswa harus menempuh pendidikan di SMK?,066
+48,dalam_kb,Umum,Apakah siswa disediakan tempat tinggal berupa asrama?,067
+49,dalam_kb,Umum,Apakah siswa mendapat program magang?,055
+50,dalam_kb,Umum,Apakah sekolah ini sudah memiliki akreditasi?,078
+51,luar_cakupan,Luar cakupan,Siapa presiden Indonesia saat ini?,
+52,luar_cakupan,Luar cakupan,Bagaimana cara membuat nasi goreng yang enak?,
+53,luar_cakupan,Luar cakupan,Berapa kurs dolar terhadap rupiah hari ini?,
+54,luar_cakupan,Luar cakupan,Rekomendasikan film terbaru yang bagus untuk ditonton.,
+55,luar_cakupan,Luar cakupan,Apa ibu kota Australia?,
+56,luar_cakupan,Luar cakupan,Bagaimana cara memperbaiki laptop yang tidak bisa menyala?,
+57,luar_cakupan,Luar cakupan,Siapa juara Piala Dunia sepak bola terakhir?,
+58,luar_cakupan,Luar cakupan,Bagaimana prakiraan cuaca di Denpasar besok?,
+59,luar_cakupan,Luar cakupan,Tolong buatkan puisi tentang hujan.,
+60,luar_cakupan,Luar cakupan,Apa rumus luas lingkaran?,
+61,luar_cakupan,Luar cakupan,Berapa harga iPhone terbaru?,
+62,luar_cakupan,Luar cakupan,Tempat wisata apa yang bagus dikunjungi di Bali?,
+63,luar_cakupan,Luar cakupan,Siapa nama kepala sekolah SMK Taruna Warmadewa?,
+64,luar_cakupan,Luar cakupan,Berapa jumlah guru yang mengajar di sekolah ini?,
+65,luar_cakupan,Luar cakupan,Kapan jadwal ujian akhir semester?,
+66,luar_cakupan,Luar cakupan,Berapa jumlah seluruh siswa di sekolah ini?,
+67,luar_cakupan,Luar cakupan,Siapa wali kelas X DKV?,
+68,luar_cakupan,Luar cakupan,Berapa nilai rata-rata UTBK lulusan sekolah ini?,
+69,luar_cakupan,Luar cakupan,Bagaimana cara melihat nilai rapor secara online?,
+70,luar_cakupan,Luar cakupan,Apa nama aplikasi absensi yang dipakai sekolah?,
+71,luar_cakupan,Luar cakupan,Siapa saja alumni sukses dari sekolah ini?,
+72,luar_cakupan,Luar cakupan,Berapa gaji guru honorer di sekolah ini?,
+73,luar_cakupan,Luar cakupan,Kapan jadwal libur semester ganjil?,
+74,luar_cakupan,Luar cakupan,Berapa luas tanah yang dimiliki sekolah?,
+75,luar_cakupan,Luar cakupan,Bagaimana cara mengurus legalisir ijazah?,
+76,ambigu,Ambigu/informal,yg punya sekolah ini sapa ya,004
+77,ambigu,Ambigu/informal,mw daftar tapi bingung,041
+78,ambigu,Ambigu/informal,bayaran perbulan brp kak,045;044
+79,ambigu,Ambigu/informal,dkv tu yg bikin logo2 gt bkn?,011
+80,ambigu,Ambigu/informal,anak perhotelan diajarin ngapain sih,016;015
+81,ambigu,Ambigu/informal,sekolah ada wifi ga?,074
+82,ambigu,Ambigu/informal,bayarnya bisa dicicil?,085
+83,ambigu,Ambigu/informal,tanpa tes masuk kan?,072
+84,ambigu,Ambigu/informal,nomor sekolah brp ya,048;099
+85,ambigu,Ambigu/informal,boleh langsung ke sekolah ga?,050
+86,ambigu,Ambigu/informal,sklh ini ada mushola buat sholat?,089
+87,ambigu,Ambigu/informal,pelajaran masak ada ga di hotel,077
+88,ambigu,Ambigu/informal,pake seragam apa,009;069
+89,ambigu,Ambigu/informal,mulai sekolah jam brp,068;008
+90,ambigu,Ambigu/informal,yg ga bisa gambar boleh dkv?,058
+91,ambigu,Ambigu/informal,lulusan hotel bisa kerja di kapal pesiar gt?,017;093
+92,ambigu,Ambigu/informal,ada biaya daftar ga,043
+93,ambigu,Ambigu/informal,ada biaya masuk lain ga,046
+94,ambigu,Ambigu/informal,ekskul nya apa aja ya,053
+95,ambigu,Ambigu/informal,sekolah ini udah lama ga sih berdirinya,002
+96,ambigu,Ambigu/informal,tri hita karana tuh apaan,056
+97,ambigu,Ambigu/informal,pindah dr hotel ke dkv bisa ga,071
+98,ambigu,Ambigu/informal,ada kantin ga? laper mulu,075
+99,ambigu,Ambigu/informal,mapel kelas 10 dkv ap,019
+100,ambigu,Ambigu/informal,alamat lengkapnya pls,003;049

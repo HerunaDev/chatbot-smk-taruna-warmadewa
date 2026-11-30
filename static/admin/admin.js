@@ -221,7 +221,7 @@ function openForm(r, prefill = {}) {
   const f = $('#f'); f.reset(); $('#de').textContent = ''; $('#conf').hidden = true;
   $('#dt').textContent = r ? `Edit entri #${r.ID}` : 'Tambah entri baru';
   $('#dsub').textContent = r ? `Menyimpan akan membuat v${+r.Versi + 1}. v${r.Versi} tetap tersimpan di riwayat.` : 'Entri baru langsung dipakai chatbot setelah disimpan.';
-  if (r) { f.kategori.value = r.Kategori; f.pertanyaan.value = r.Pertanyaan; f.jawaban.value = r.Jawaban; }
+  if (r) { f.kategori.value = r.Kategori; f.pertanyaan.value = r.Pertanyaan; f.jawaban.value = r.Jawaban; f.variasi.value = (r.Variasi || '').split('|').map(s => s.trim()).filter(Boolean).join('\n'); }
   else { f.kategori.value = prefill.kategori || ''; f.pertanyaan.value = prefill.pertanyaan || ''; f.alasan.value = prefill.alasan || ''; }
   updateCounts(); $('#dlg').showModal();
   (r || prefill.pertanyaan ? f.jawaban : f.kategori).focus();
@@ -234,7 +234,7 @@ async function submitForm(force = false) {
   const f = $('#f'), b = $('#ds'); $('#de').textContent = '';
   await busy(b, async () => {
     try {
-      const body = { kategori: f.kategori.value, pertanyaan: f.pertanyaan.value, jawaban: f.jawaban.value, alasan: f.alasan.value };
+      const body = { kategori: f.kategori.value, pertanyaan: f.pertanyaan.value, jawaban: f.jawaban.value, variasi: f.variasi.value, alasan: f.alasan.value };
       const ed = S.edit;
       if (ed && !force) body.base_version = ed.base;
       const d = ed ? await api('/entries/' + ed.id, { method: 'PUT', body: JSON.stringify(body) }) : await post('/entries', body);

@@ -1,0 +1,101 @@
+﻿No,ID_KB,Kategori,Pertanyaan,Ground_Truth,Gaya
+1,001,Profil,Apa sebenarnya SMK Taruna Warmadewa itu?,SMK Taruna Warmadewa adalah Sekolah Menengah Kejuruan yang berada di bawah naungan Yayasan Shri Kesari Warmadewa. Sekolah ini memiliki 2 kompetensi keahlian yaitu Desain Komunikasi Visual dan Perhotelan.,Formal
+2,002,Profil,Sekolah ini mulai berdiri dari kapan ya?,SMK Taruna Warmadewa sebelumnya bernama SMK Erlangga yang diambil alih oleh Yayasan Shri Kesari Warmadewa pada 8 Oktober 2021 dan berganti nama menjadi SMK Taruna Warmadewa.,Santai
+3,003,Profil,Di mana letak alamat SMK Taruna Warmadewa?,SMK Taruna Warmadewa berlokasi di Jl. Akasia No. 16 Tanjung Bungkak Denpasar Bali.,Formal
+4,004,Profil,Sekolah ini dikelola yayasan mana ya kak?,SMK Taruna Warmadewa dikelola oleh Yayasan Shri Kesari Warmadewa sebagai badan hukum pengelola.,Santai
+5,005,Profil,Apa visi dari SMK Taruna Warmadewa?,"Visi SMK Taruna Warmadewa adalah menghasilkan lulusan yang terampil dan unggul dalam prestasi berbudaya yang berlandaskan Tri Hita Karana, mampu berwirausaha, dan berdaya saing global.",Formal
+6,006,Profil,Apa saja misi SMK Taruna Warmadewa?,"Misi SMK Taruna Warmadewa antara lain menyiapkan lulusan yang memiliki kompetensi teknis berstandar internasional, pengembangan networking dengan lembaga internasional, dan menyiapkan lulusan yang memiliki penguasaan bahasa asing berstandar internasional.",Formal
+7,007,Jurusan,"Kak, di smk taruna warmadewa ada jurusan apa saja?",SMK Taruna Warmadewa memiliki 2 kompetensi keahlian yaitu Desain Komunikasi Visual (DKV) dan Perhotelan.,Santai
+8,008,Umum,"Kak, masuk sekolahnya dari senin sampai hari apa?","Sekolah dilaksanakan setiap hari Senin-Jumat, dimulai pada pukul 07.00 sampai 15.00.",Santai
+9,009,Umum,"Kak, seragam yang dipakai tiap hari apa saja ya?","Seragam yang dipakai adalah putih abu untuk hari Senin, seragam praktik (baju jurusan) untuk hari Rabu, baju adat Bali untuk hari Kamis, dan baju pramuka untuk hari Jumat.",Santai
+10,010,Jurusan,Ada program studi apa saja yang tersedia di SMK Taruna Warmadewa?,SMK Taruna Warmadewa memiliki 2 program keahlian yaitu Desain Komunikasi Visual (DKV) dan Perhotelan.,Formal
+11,011,DKV,"Kak, jurusan dkv itu sebenarnya apa ya?","Desain Komunikasi Visual adalah kompetensi keahlian yang mempelajari cara mengubah ide menjadi karya visual yang menarik, estetis, dan bernilai tinggi. Siswa akan belajar desain grafis, ilustrasi digital, dan produksi konten kreatif.",Santai
+12,012,DKV,Apa saja yang dipelajari siswa di jurusan DKV?,"Di jurusan DKV kamu akan belajar desain grafis, ilustrasi digital, produksi konten kreatif, perangkat lunak desain, prinsip desain, dan pemasaran digital.",Formal
+13,013,DKV,Apa saja keunggulan dari jurusan DKV?,"Jurusan DKV membekali siswa dengan keterampilan kreatif untuk berkarier di industri kreatif masa depan dengan menguasai desain grafis, ilustrasi digital, dan produksi konten.",Formal
+14,014,DKV,"Kak, setelah lulus dkv bisa kerja jadi apa saja?","Lulusan DKV dapat bekerja sebagai desainer grafis, ilustrator, digital content creator, social media specialist, atau memulai usaha kreatif sendiri.",Santai
+15,015,Perhotelan,Jurusan Perhotelan itu apa?,"Jurusan Perhotelan mempelajari layanan hotel, manajemen tamu, dan etika profesional untuk siap bekerja di industri perhotelan global.",Formal
+16,016,Perhotelan,"Kak, anak perhotelan nanti belajar apa saja ya?","Di jurusan Perhotelan siswa belajar Front Office, Housekeeping, Food and Beverage Services, serta bahasa Inggris dan bahasa Jepang untuk komunikasi dengan tamu.",Santai
+17,017,Perhotelan,"Kak, habis lulus perhotelan bisa kerja di mana saja?","Lulusan Perhotelan dapat bekerja di hotel, resort, restoran, cruise ship, atau perusahaan hospitality lainnya, baik di Indonesia maupun luar negeri.",Santai
+18,018,Perhotelan,Apa saja keunggulan dari jurusan Perhotelan?,"Jurusan Perhotelan mempersiapkan siswa dengan keterampilan pelayanan prima, manajemen tamu, dan penguasaan bahasa asing untuk bersaing di industri hospitality global.",Formal
+19,019,Mata Pelajaran,Mata pelajaran apa saja yang diajarkan di kelas X DKV?,"Mata pelajaran kelas X DKV meliputi IPAS, Agama, Dasar-dasar DKV, PJOK, Seni Budaya, Sejarah, Matematika, Bahasa Indonesia, Pancasila, Bahasa Bali, dan Bahasa Inggris.",Formal
+20,020,Mata Pelajaran,Apa saja mata pelajaran untuk kelas XI jurusan DKV?,"Mata pelajaran kelas XI DKV meliputi Karya Desain, Agama, Bahasa Inggris, Sejarah, Bahasa Indonesia, Matematika, PJOK, Bahasa Bali, Prinsip Desain, Desain Brief, Pancasila, KIK, Pemasaran Digital, dan Perangkat Lunak Desain.",Formal
+21,021,Mata Pelajaran,Apa saja mata pelajaran untuk kelas XII jurusan DKV?,"Mata pelajaran kelas XII DKV meliputi Pendidikan Pancasila, Desain Brief, Bahasa Inggris, KIK, Matematika, Bahasa Bali, Agama, dan Bahasa Indonesia.",Formal
+22,022,Mata Pelajaran,Mata pelajaran apa saja yang diajarkan di kelas X Perhotelan?,"Mata pelajaran kelas X Perhotelan meliputi IPAS, Agama, Dasar-dasar Perhotelan, PJOK, Seni Budaya, Sejarah, Matematika, Informatika, Bahasa Indonesia, Pancasila, Bahasa Bali, Bahasa Inggris, dan F&B Services.",Formal
+23,023,Mata Pelajaran,Apa saja mata pelajaran untuk kelas XI jurusan Perhotelan?,"Mata pelajaran kelas XI Perhotelan meliputi Pancasila, Front Office, F&B Services, Bahasa Inggris, KIK, Housekeeping, Matematika, Bahasa Jepang, Sejarah, Agama, Bahasa Indonesia, dan PJOK.",Formal
+24,024,Mata Pelajaran,Apa saja mata pelajaran untuk kelas XII jurusan Perhotelan?,"Mata pelajaran kelas XII Perhotelan meliputi Pendidikan Pancasila, Front Office, F&B Services, Bahasa Inggris, KIK, Housekeeping, Matematika, Bahasa Bali, Agama, dan Bahasa Indonesia.",Formal
+25,025,Mata Pelajaran,Mata pelajaran Dasar Dasar DKV itu tentang apa?,"Dasar-dasar DKV memberikan pemahaman awal tentang konsep desain komunikasi visual, kreativitas, dan media visual sebagai dasar pengembangan keterampilan desain.",Formal
+26,026,Mata Pelajaran,Prinsip Desain itu mata pelajaran tentang apa?,"Prinsip Desain membekali siswa dengan pemahaman kaidah dasar dalam menciptakan karya visual yang efektif, meliputi komposisi, keseimbangan, warna, tipografi, dan harmoni visual.",Formal
+27,027,Mata Pelajaran,Mata pelajaran Desain Brief itu mempelajari apa?,"Desain Brief melatih kemampuan siswa dalam memahami kebutuhan klien, menganalisis permasalahan desain, serta merumuskan konsep dan solusi desain secara terencana.",Formal
+28,028,Mata Pelajaran,Karya Desain itu mata pelajaran yang seperti apa?,"Karya Desain berfokus pada proses penciptaan dan pengembangan produk desain dengan memperhatikan aspek fungsi, estetika, dan pesan visual.",Formal
+29,029,Mata Pelajaran,Mata pelajaran Perangkat Lunak Desain itu belajar apa?,"Perangkat Lunak Desain membekali siswa dengan keterampilan penggunaan aplikasi desain seperti Adobe Photoshop, Illustrator, dan software desain lainnya sebagai alat kerja profesional.",Formal
+30,030,Mata Pelajaran,Mata pelajaran Pemasaran Digital itu tentang apa?,"Pemasaran Digital memberikan pemahaman tentang strategi promosi berbasis digital, pemanfaatan media sosial, konten visual, dan komunikasi digital untuk mendukung produk kreatif.",Formal
+31,031,Mata Pelajaran,Mata pelajaran Front Office itu mempelajari apa?,"Front Office membekali siswa dengan kompetensi pelayanan tamu dan pengelolaan operasional bagian depan hotel, termasuk keterampilan komunikasi efektif dan administrasi dasar.",Formal
+32,032,Mata Pelajaran,Housekeeping itu mata pelajaran tentang apa?,"Housekeeping berfokus pada pengelolaan kebersihan, kerapian, dan kenyamanan area hotel, termasuk prosedur kerja, penggunaan peralatan, dan penerapan standar kebersihan.",Formal
+33,033,Mata Pelajaran,Mata pelajaran Food and Beverage Services itu belajar apa?,"Food and Beverage Services membekali siswa dengan pengetahuan dan keterampilan dalam pelayanan makanan dan minuman, termasuk prosedur pelayanan, penataan, etika kerja, dan kerja sama tim.",Formal
+34,034,Fasilitas,"Kak, fasilitas yang ada di sekolah apa saja ya?","Fasilitas SMK Taruna Warmadewa meliputi ruang lab komputer yang lengkap, 2 kamar hotel lengkap dengan twin bed dan king bed, laundry, F&B, dan lapangan yang luas.",Santai
+35,035,Fasilitas,"Kak, sekolahnya ada lab komputer nggak?",Ya SMK Taruna Warmadewa memiliki ruang lab komputer yang luas dan lengkap untuk mendukung pembelajaran praktik siswa.,Santai
+36,036,Fasilitas,"Kak, ada kamar hotel untuk praktik nggak?",Ya ada 2 kamar hotel lengkap dengan twin bed dan king bed untuk praktik siswa jurusan Perhotelan.,Santai
+37,037,Fasilitas,Apakah sekolah menyediakan fasilitas laundry?,Ya SMK Taruna Warmadewa memiliki fasilitas laundry untuk praktik siswa jurusan Perhotelan.,Formal
+38,038,Fasilitas,Apakah sekolah menyediakan fasilitas F&B?,Ya terdapat fasilitas Food and Beverage untuk praktik pelayanan makanan dan minuman.,Formal
+39,039,Fasilitas,Apakah sekolah punya lapangan olahraga?,Ya SMK Taruna Warmadewa memiliki lapangan yang luas untuk kegiatan olahraga dan kegiatan siswa lainnya.,Formal
+40,040,SPMB,"Kak, kapan ya pendaftaran siswa baru mulai dibuka?",Pendaftaran siswa baru dibuka pada periode SPMB dan bisa melalui link bit.ly/STARWAR-Daftar2026 atau berkunjung langsung ke SMK Taruna Warmadewa.,Santai
+41,041,SPMB,"Kak, caranya daftar jadi siswa baru gimana ya?",Untuk pendaftaran bisa melalui link bit.ly/STARWAR-Daftar2026 atau berkunjung langsung ke SMK Taruna Warmadewa di Jl. Akasia No. 16 Tanjung Bungkak Denpasar.,Santai
+42,042,SPMB,"Kak, syarat untuk daftar apa saja ya?",Untuk persyaratan pendaftaran bisa dilihat melalui bit.ly/STARWAR-Daftar2026.,Santai
+43,043,SPMB,"Kak, ada biaya pendaftaran nggak?",Tidak ada biaya pendaftaran. Bisa daftar melalui bit.ly/STARWAR-Daftar2026.,Santai
+44,044,Biaya,"Kak, biaya sekolah di sini kira-kira berapa ya?",Biaya SPP per bulan Rp350.000. Untuk pendaftaran tidak dikenakan biaya. Bisa melalui bit.ly/STARWAR-Daftar2026.,Santai
+45,045,Biaya,"Kak, spp per bulannya berapa ya?",Biaya SPP per bulannya adalah Rp350.000.,Santai
+46,046,Biaya,"Kak, selain spp ada biaya lain nggak?","Untuk pendaftaran tidak dikenakan biaya. Untuk informasi biaya lain selain SPP, silakan menghubungi Tata Usaha di nomor 085171000812 atau email info@smktarunawarmadewa.sch.id.",Santai
+47,047,Biaya,"Kak, di sini ada beasiswa nggak?","Ya, ada beasiswa di SMK Taruna Warmadewa. Untuk informasi lebih lanjut mengenai program beasiswa yang tersedia silakan menghubungi nomor telepon Tata Usaha yaitu 085171000812 dan email melalui info@smktarunawarmadewa.sch.id.",Santai
+48,048,Kontak,"Kak, gimana ya caranya menghubungi sekolah?",Anda dapat menghubungi nomor telepon Tata Usaha yaitu 085171000812 dan email melalui info@smktarunawarmadewa.sch.id.,Santai
+49,049,Kontak,Di mana letak lokasi sekolah?,Sekolah berada di pusat Kota Denpasar tepatnya di Jl. Akasia No. 16 Tanjung Bungkak Denpasar Bali.,Formal
+50,050,Kontak,"Kak, calon siswa boleh datang langsung ke sekolah nggak?",Ya Anda dapat berkunjung ke SMK Taruna Warmadewa di Jl. Akasia No. 16 Tanjung Bungkak Denpasar pada jam 7 pagi sampai 3 sore.,Santai
+51,051,Umum,"Kak, sekolah ini negeri atau swasta ya?",SMK Taruna Warmadewa adalah sekolah swasta yang berada di bawah naungan Yayasan Shri Kesari Warmadewa.,Santai
+52,052,Umum,Apakah lulusan SMK dapat melanjutkan kuliah?,Ya lulusan SMK Taruna Warmadewa dapat melanjutkan ke perguruan tinggi atau langsung bekerja sesuai kompetensi yang dimiliki.,Formal
+53,053,Umum,"Kak, ekstrakurikuler di sini ada apa saja ya?","Ya, SMK Taruna Warmadewa memiliki beberapa ekstrakurikuler, salah satunya adalah bulu tangkis.",Santai
+54,054,Umum,Apa landasan nilai yang dipegang SMK Taruna Warmadewa?,"SMK Taruna Warmadewa berlandaskan Tri Hita Karana dalam menghasilkan lulusan yang terampil, unggul, dan berbudaya.",Formal
+55,055,Umum,Apakah SMK Taruna Warmadewa punya program magang?,"Ya, ada program magang di SMK Taruna Warmadewa sesuai kompetensi keahlian masing-masing.",Formal
+56,056,Profil,Apa filosofi Tri Hita Karana yang dianut sekolah ini?,"Tri Hita Karana adalah landasan filosofi SMK Taruna Warmadewa yang mengajarkan keseimbangan hubungan manusia dengan Tuhan, sesama manusia, dan alam.",Formal
+57,057,Profil,Apa arti Sapta Bayu?,Sapta Bayu adalah nilai karakter yang dikembangkan di SMK Taruna Warmadewa untuk meningkatkan kapasitas dan kualitas peserta didik yang berkarakter.,Formal
+58,058,DKV,"Kak, kalau nggak bisa menggambar apa boleh masuk dkv?","Tidak, jurusan DKV terbuka untuk semua siswa yang memiliki jiwa kreatif dan suka berimajinasi. Keterampilan desain dapat dipelajari dan dikembangkan selama proses pembelajaran.",Santai
+59,059,DKV,Software apa saja yang dipelajari siswa DKV?,Di jurusan DKV siswa akan mempelajari berbagai perangkat lunak desain profesional untuk mendukung karier di industri kreatif.,Formal
+60,060,DKV,Apakah lulusan DKV bisa menjadi wirausaha?,"Ya, lulusan DKV sangat berpeluang untuk berwirausaha di bidang kreatif, seperti membuka jasa desain, studio kreatif, atau menjadi content creator.",Formal
+61,061,Perhotelan,"Kak, apa harus bisa bahasa inggris dulu untuk masuk perhotelan?",Bahasa Inggris akan dipelajari selama di jurusan Perhotelan untuk mempersiapkan siswa berkomunikasi dengan tamu internasional.,Santai
+62,062,Perhotelan,Bahasa asing apa saja yang dipelajari siswa Perhotelan?,Di jurusan Perhotelan siswa akan belajar Bahasa Inggris dan Bahasa Jepang untuk komunikasi dengan tamu internasional.,Formal
+63,063,Perhotelan,Apakah jurusan Perhotelan ada praktik langsung?,"Ada, SMK Taruna Warmadewa memiliki 2 ruangan praktik untuk jurusan Perhotelan.",Formal
+64,064,Mata Pelajaran,KIK itu mata pelajaran apa?,KIK adalah salah satu mata pelajaran yang diajarkan di SMK Taruna Warmadewa untuk kedua jurusan.,Formal
+65,065,Mata Pelajaran,Apakah ada mata pelajaran komputer di sekolah?,Ya ada mata pelajaran Informatika di kelas X Perhotelan dan Perangkat Lunak Desain di jurusan DKV.,Formal
+66,066,Umum,"Kak, sekolah di smk itu berapa tahun ya?",Masa studi di SMK adalah 3 tahun mulai dari kelas X sampai kelas XII.,Santai
+67,067,Umum,"Kak, di sini ada asrama nggak?","Tidak, SMK Taruna Warmadewa tidak menyediakan asrama untuk siswa/siswi.",Santai
+68,068,Umum,"Kak, sekolah mulai jam berapa ya?",Jam sekolah dimulai dari jam 7 pagi sampai jam 3 sore.,Santai
+69,069,Umum,Apakah ada seragam khusus untuk siswa?,"Ya, Siswa/Siswi SMK Taruna Warmadewa memakai seragam putih abu di hari Senin, seragam praktik di hari Rabu, pakaian adat Bali di hari Kamis, dan seragam pramuka di hari Jumat.",Formal
+70,070,Profil,Mengapa saya harus memilih SMK Taruna Warmadewa?,SMK Taruna Warmadewa menyiapkan lulusan yang terampil dan unggul dengan kompetensi teknis berstandar internasional serta memiliki penguasaan bahasa asing untuk berdaya saing global.,Formal
+71,071,Jurusan,"Kak, kalau sudah masuk boleh pindah jurusan nggak?","Bisa, untuk informasi lebih lanjut mengenai kebijakan pindah jurusan silakan berkonsultasi dengan bagian Tata Usaha.",Santai
+72,072,SPMB,"Kak, masuk sini harus ikut tes dulu nggak?","Tidak ada tes masuk, untuk pendaftaran bisa langsung melalui bit.ly/STARWAR-Daftar2026.",Santai
+73,073,SPMB,Berapa kuota siswa baru yang diterima?,"Selama pendaftaran melalui bit.ly/STARWAR-Daftar2026 masih dibuka, berarti kuotanya masih tersedia.",Formal
+74,074,Fasilitas,"Kak, di sekolah ada wifi nggak?","Ya, ada fasilitas wifi di SMK Taruna Warmadewa yang dapat diakses oleh seluruh siswa.",Santai
+75,075,Fasilitas,Apakah di sekolah ada kantin?,"Ya, SMK Taruna Warmadewa memiliki kantin yang lengkap.",Formal
+76,076,DKV,Apakah siswa DKV harus membawa laptop sendiri?,"Tidak perlu membawa laptop, Sudah ada LAB Komputer dengan fasilitas yang sangat memadai dan software terbaru.",Formal
+77,077,Perhotelan,Apakah jurusan Perhotelan ada praktik memasak?,"Ya, ada praktik memasak untuk jurusan Perhotelan.",Formal
+78,078,Umum,Apakah SMK Taruna Warmadewa sudah terakreditasi dan apa peringkatnya?,"Ya, saat ini SMK Taruna Warmadewa memiliki Peringkat Akreditasi C, di mana peringkat ini sudah baik.",Formal
+79,079,Umum,Apakah sekolah bekerja sama dengan industri?,Ya SMK Taruna Warmadewa mengembangkan networking dengan lembaga dan institusi berstandar internasional di bidangnya masing-masing.,Formal
+80,080,Umum,Apakah ada sertifikasi kompetensi untuk siswa?,SMK Taruna Warmadewa disiapkan sebagai Lembaga Uji Kompetensi yang mendapat pengakuan dari Lembaga Sertifikasi Profesi (LSP).,Formal
+81,081,Profil,Apa saja keunggulan dari SMK Taruna Warmadewa?,"Keunggulan SMK Taruna Warmadewa antara lain kompetensi teknis berstandar internasional, networking dengan lembaga internasional, penguasaan bahasa asing, dan pendidikan karakter berlandaskan Sapta Bayu.",Formal
+82,082,DKV,Apa bedanya jurusan DKV dan Multimedia?,DKV fokus pada desain komunikasi visual untuk menciptakan karya visual yang menarik estetis dan bernilai.,Formal
+83,083,Perhotelan,Apakah jurusan Perhotelan mensyaratkan tinggi badan tertentu?,Tidak ada persyaratan tinggi badan untuk jurusan Perhotelan.,Formal
+84,084,SPMB,Apakah sekolah menerima murid pindahan?,"Ya, SMK Taruna Warmadewa menerima siswa pindahan, bisa langsung mengunjungi sekolah.",Formal
+85,085,Biaya,"Kak, bayar spp boleh dicicil nggak?","Ada, untuk pembayaran SPP bisa dicicil.",Santai
+86,086,Umum,Apakah sekolah punya program pertukaran pelajar?,Untuk informasi mengenai program pertukaran pelajar atau program internasional lainnya silakan menghubungi bagian Hubungan Internasional sekolah.,Formal
+87,087,Umum,Bagaimana prestasi yang dimiliki siswa SMK Taruna Warmadewa?,SMK Taruna Warmadewa berkomitmen menghasilkan lulusan yang unggul dalam prestasi. Untuk informasi prestasi terkini silakan menghubungi bagian kesiswaan.,Formal
+88,088,Fasilitas,Apakah sekolah memiliki perpustakaan?,"Ya, ada perpustakaan di SMK Taruna Warmadewa dengan fasilitas buku yang cukup lengkap.",Formal
+89,089,Fasilitas,"Kak, di sekolah ada musholla nggak?","Tidak ada musholla di SMK Taruna Warmadewa, tetapi untuk murid yang beragama muslim diperbolehkan untuk izin sebentar ke musholla pada saat jumatan.",Santai
+90,090,Mata Pelajaran,Apakah ada mata pelajaran Bahasa Bali?,Ya Bahasa Bali diajarkan di semua tingkat kelas untuk kedua jurusan sebagai bagian dari pelestarian budaya lokal.,Formal
+91,091,Umum,Apakah alumni boleh berkonsultasi lagi ke sekolah?,"Ya, layanan konsultasi alumni atau program alumni bisa datang mengunjungi sekolah.",Formal
+92,092,DKV,Apakah lulusan DKV bisa langsung bekerja?,Ya lulusan DKV dapat langsung bekerja di industri kreatif atau melanjutkan ke perguruan tinggi sesuai minat.,Formal
+93,093,Perhotelan,Apakah lulusan Perhotelan bisa bekerja di luar negeri?,"Ya, dengan penguasaan bahasa asing berstandar internasional, lulusan Perhotelan siap bersaing di industri hospitality global, termasuk di luar negeri.",Formal
+94,094,SPMB,Kapan hasil seleksi diumumkan?,"Tidak ada seleksi, pengumuman lebih lanjut mengenai SPMB akan dikirim lewat whatsapp.",Formal
+95,095,Umum,Apakah sekolah menyediakan les tambahan?,"Tidak ada program les tambahan, namun siswa boleh berkonsultasi dengan guru.",Formal
+96,096,Fasilitas,Bagaimana kondisi bangunan sekolah?,SMK Taruna Warmadewa memiliki fasilitas yang memadai termasuk ruang lab yang luas dan fasilitas praktik lengkap. Anda dapat berkunjung langsung untuk melihat kondisi gedung.,Formal
+97,097,Umum,"Kak, sekolah ini ada study tour nggak?",Saat ini belum ada kegiatan study tour di SMK Taruna Warmadewa.,Santai
+98,098,Umum,Bagaimana sistem penilaian yang diterapkan di SMK?,Untuk informasi detail mengenai sistem penilaian dan kurikulum yang digunakan silakan berkunjung langsung ke SMK Taruna Warmadewa.,Formal
+99,099,Kontak,"Kak, minta nomor telepon dan email sekolah ya?",Nomor telepon Tata Usaha adalah 085171000812 dan email sekolah adalah info@smktarunawarmadewa.sch.id.,Santai
+100,100,Umum,Apa harapan sekolah terhadap lulusannya?,"Lulusan SMK Taruna Warmadewa diharapkan menjadi pribadi yang terampil, unggul, berbudaya, mampu berwirausaha, dan berdaya saing global sesuai visi sekolah.",Formal

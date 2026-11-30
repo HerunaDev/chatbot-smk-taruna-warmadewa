@@ -11,6 +11,9 @@ Aturan:
   - Tanggal = waktu baris dibuat (atau terakhir dinonaktifkan/diaktifkan manual)
   - Alasan  = catatan opsional "mengapa diubah" (audit); kolom ini boleh tidak ada di CSV lama
   - Pulihkan: salin isi versi lama menjadi versi BARU (riwayat tidak pernah ditulis ulang)
+  - Variasi : daftar variasi pertanyaan (dipisah '|') yang ikut di-embed agar bahasa sehari-hari
+    tetap menemukan entri yang sama. Kolom ini opsional; jika tidak dikirim saat edit/import,
+    nilai lama dipertahankan.
   - Cek versi (optimistic lock): edit/nonaktif dengan `base_version` ditolak (409) jika entri
     sudah berubah sejak dibuka
 """
@@ -24,8 +27,12 @@ import shutil
 import threading
 from datetime import datetime
 
-COLUMNS = ['ID', 'Kategori', 'Pertanyaan', 'Jawaban', 'Versi', 'Status', 'Tanggal', 'Alasan']
-REQUIRED_COLUMNS = COLUMNS[:-1]  # 'Alasan' opsional agar CSV lama tetap terbaca
+COLUMNS = ['ID', 'Kategori', 'Pertanyaan', 'Variasi', 'Jawaban', 'Versi', 'Status', 'Tanggal', 'Alasan']
+# 'Variasi' dan 'Alasan' opsional agar CSV lama tetap terbaca
+REQUIRED_COLUMNS = ['ID', 'Kategori', 'Pertanyaan', 'Jawaban', 'Versi', 'Status', 'Tanggal']
+VAR_SEP = '|'
+MAX_VARIASI = 30          # jumlah variasi per entri
+MAX_VARIASI_LEN = 300     # panjang tiap variasi
 AKTIF, NONAKTIF = 'AKTIF', 'NONAKTIF'
 MAX_LEN = {'Kategori': 40, 'Pertanyaan': 300, 'Jawaban': 2000}
 MAX_REASON = 200
@@ -45,6 +52,17 @@ class KBConflict(KBError):
 
 def _norm(s):
     return " ".join((s or "").lower().split())
+
+
+def parse_variasi(text):
+    """'a | b | c' -> ['a', 'b', 'c'] (tanpa kosong/duplikat)."""
+    out, seen = [], set()
+    for part in str(text or '').replace('\n', VAR_SEP).split(VAR_SEP):
+        v = " ".join(part.split())
+        if v and _norm(v) not in seen:
+            seen.add(_norm(v))
+            out.append(v)
+    return out
 
 
 class KBManager:
@@ -100,7 +118,8 @@ class KBManager:
     # ── Validasi ──────────────────────────────────────────────
 
     @staticmethod
-    def _clean(kategori, pertanyaan, jawaban):
+    def _clean(kategori, pertanyaan, jawaban, variasi=None):
+        """variasi=None -> kunci 'Variasi' tidak ikut (nilai lama dipertahankan oleh pemanggil)."""
         data = {'Kategori': (kategori or '').strip(),
                 'Pertanyaan': (pertanyaan or '').strip(),
                 'Jawaban': (jawaban or '').strip()}
@@ -109,6 +128,14 @@ class KBManager:
                 raise KBError(f"{k} tidak boleh kosong")
             if len(v) > MAX_LEN[k]:
                 raise KBError(f"{k} maksimal {MAX_LEN[k]} karakter")
+        if variasi is not None:
+            items = list(variasi) if isinstance(variasi, (list, tuple)) else parse_variasi(variasi)
+            items = [v for v in parse_variasi(VAR_SEP.join(items)) if _norm(v) != _norm(data['Pertanyaan'])]
+            if len(items) > MAX_VARIASI:
+                raise KBError(f"Variasi maksimal {MAX_VARIASI} per entri")
+            if any(len(v) > MAX_VARIASI_LEN for v in items):
+                raise KBError(f"Tiap variasi maksimal {MAX_VARIASI_LEN} karakter")
+            data['Variasi'] = f" {VAR_SEP} ".join(items)
         return data
 
     @staticmethod
@@ -153,7 +180,8 @@ class KBManager:
 
     @staticmethod
     def signature_of(rows):
-        payload = [[r['ID'], r['Versi'], r['Kategori'], r['Pertanyaan'], r['Jawaban']] for r in rows]
+        payload = [[r['ID'], r['Versi'], r['Kategori'], r['Pertanyaan'], r.get('Variasi', ''), r['Jawaban']]
+                   for r in rows]
         return hashlib.sha256(json.dumps(payload, ensure_ascii=False).encode()).hexdigest()
 
     def active_signature(self):
@@ -214,8 +242,8 @@ class KBManager:
 
     # ── Ubah ──────────────────────────────────────────────────
 
-    def add(self, kategori, pertanyaan, jawaban, alasan=''):
-        data = self._clean(kategori, pertanyaan, jawaban)
+    def add(self, kategori, pertanyaan, jawaban, alasan='', variasi=None):
+        data = self._clean(kategori, pertanyaan, jawaban, variasi if variasi is not None else '')
         alasan = self._reason(alasan)
         with self._lock:
             rows = self._read_rows()
@@ -226,9 +254,10 @@ class KBManager:
         self._notify()
         return row
 
-    def edit(self, entry_id, kategori, pertanyaan, jawaban, alasan='', base_version=None):
-        """Versioning: baris lama NONAKTIF, baris baru Versi+1 AKTIF. Return None bila tidak ada perubahan."""
-        data = self._clean(kategori, pertanyaan, jawaban)
+    def edit(self, entry_id, kategori, pertanyaan, jawaban, alasan='', base_version=None, variasi=None):
+        """Versioning: baris lama NONAKTIF, baris baru Versi+1 AKTIF. Return None bila tidak ada perubahan.
+        variasi=None mempertahankan variasi lama."""
+        data = self._clean(kategori, pertanyaan, jawaban, variasi)
         alasan = self._reason(alasan)
         with self._lock:
             rows = self._read_rows()
@@ -238,6 +267,7 @@ class KBManager:
                     raise KBNotFound(f"ID {entry_id} tidak ditemukan")
                 raise KBError("Entri nonaktif. Aktifkan kembali sebelum mengedit")
             self._check_base(old, base_version)
+            data.setdefault('Variasi', old['Variasi'])
             if all(old[k] == data[k] for k in data):
                 return None
             self._check_duplicate(rows, data['Pertanyaan'], exclude_id=entry_id)
@@ -302,7 +332,7 @@ class KBManager:
             if cur is None:
                 raise KBError("Entri nonaktif. Aktifkan kembali sebelum memulihkan versi")
             self._check_base(cur, base_version)
-            data = {k: target[k] for k in ('Kategori', 'Pertanyaan', 'Jawaban')}
+            data = {k: target[k] for k in ('Kategori', 'Pertanyaan', 'Variasi', 'Jawaban')}
             if all(cur[k] == data[k] for k in data):
                 raise KBError(f"Isi v{version} sama dengan versi aktif saat ini")
             self._check_duplicate(rows, data['Pertanyaan'], exclude_id=entry_id)
@@ -351,13 +381,15 @@ class KBManager:
             rows = self._read_rows()
             for line, raw in enumerate(incoming, start=2):
                 try:
-                    data = self._clean(raw.get('Kategori'), raw.get('Pertanyaan'), raw.get('Jawaban'))
+                    data = self._clean(raw.get('Kategori'), raw.get('Pertanyaan'), raw.get('Jawaban'),
+                                       raw.get('Variasi') if 'Variasi' in fields else None)
                     eid = (raw.get('ID') or '').strip()
                     active = self._active(rows, eid) if eid else None
                     if active is None and not eid:
                         active = next((r for r in rows if r['Status'] == AKTIF
                                        and _norm(r['Pertanyaan']) == _norm(data['Pertanyaan'])), None)
                     if active:
+                        data.setdefault('Variasi', active['Variasi'])
                         if all(active[k] == data[k] for k in data):
                             summary['tidak_berubah'] += 1
                             summary['detail'].append({'baris': line, 'aksi': 'tidak_berubah', 'id': active['ID'],
@@ -379,6 +411,7 @@ class KBManager:
                             raise KBError(f"ID {eid} nonaktif; aktifkan dulu lewat dashboard")
                         self._check_duplicate(rows, data['Pertanyaan'])
                         new_id = eid if eid.isdigit() else self._next_id(rows)
+                        data.setdefault('Variasi', '')
                         rows.append({'ID': new_id, **data, 'Versi': '1', 'Status': AKTIF, 'Tanggal': self._now(),
                                      'Alasan': 'Import CSV'})
                         summary['ditambah'] += 1

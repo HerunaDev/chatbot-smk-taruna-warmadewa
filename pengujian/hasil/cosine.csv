@@ -1,16 +1,201 @@
-﻿Threshold,Pertanyaan,Skor Cosine,Dokumen top-3,Lolos,Dokumen benar di top-3
-0.50,min biaya sekolah sebulan berapa sih?,0.5833,"045, 044, 046",Lolos,Ya
-0.50,jurusan di sini apa aja kak?,0.5763,"010, 007, 008",Lolos,Ya
-0.50,sekolahnya ada lab komputer ga?,0.6588,"035, 065, 074",Lolos,Ya
-0.50,gimana cara daftar masuk sini?,0.5490,"042, 041, 043",Lolos,Ya
-0.50,bisa minta nomor wa sekolah?,0.6894,"099, 048, 049",Lolos,Ya
-0.65,Berapa biaya SPP setiap bulannya?,0.8807,"045, 046, 044",Lolos,Ya
-0.65,Jurusan apa saja yang tersedia di SMK Taruna Warmadewa?,0.9831,"007, 008, 009",Lolos,Ya
-0.65,Lulusan Perhotelan bisa bekerja di mana saja?,0.7761,"093, 017, 018",Lolos,Ya
-0.65,Pelajaran apa yang diajarkan di kelas X Perhotelan?,0.9152,"022, 023, 024",Lolos,Ya
-0.65,Letak sekolah ini ada di mana?,0.8676,"049, 096, 099",Lolos,Ya
-0.75,Apa saja fasilitas SMK Taruna Warmadewa?,1.0000,"034, 081, 007",Lolos,Ya
-0.75,Prospek kerja jurusan DKV apa?,1.0000,"014, 013, 012",Lolos,Ya
-0.75,Apa visi SMK Taruna Warmadewa?,1.0000,"005, 006, 081",Lolos,Ya
-0.75,Apakah ada beasiswa?,1.0000,"047, 086, 055",Lolos,Ya
-0.75,Berapa SPP per bulan?,1.0000,"045, 046, 044",Lolos,Ya
+﻿Threshold,Kategori Threshold,Pertanyaan,Skor Cosine,Dokumen top-3,Lolos
+0.75,Medium Threshold,Apa saja kegiatan ekstrakurikuler yang ditawarkan SMK Taruna Warmadewa?,0.7728,"007, 034, 053",Lolos
+0.75,Medium Threshold,Apa saja kompetensi yang diajarkan di jurusan Perhotelan SMK Taruna Warmadewa?,0.7537,"016, 023, 024",Lolos
+0.75,Medium Threshold,Apa saja kegiatan ekstrakurikuler yang ada di SMK Taruna Warmadewa?,0.7578,"007, 034, 053",Lolos
+0.75,Medium Threshold,Apa saja kegiatan ekstrakurikuler yang ditawarkan oleh SMK Taruna Warmadewa?,0.7770,"007, 034, 053",Lolos
+0.75,Medium Threshold,Bagaimana prospek kerja lulusan jurusan DKV dari SMK Taruna Warmadewa?,0.7930,"014, 060, 100",Lolos
+0.75,Medium Threshold,Bagaimana struktur organisasi di SMK Taruna Warmadewa?,0.7779,"004, 001, 005",Lolos
+0.75,Medium Threshold,Siapa saja dewan guru di SMK Taruna Warmadewa?,0.7835,"004, 007, 005",Lolos
+0.75,Medium Threshold,Di mana saja lokasi praktik kerja lapangan (PKL) yang biasa diikuti siswa perhotelan?,0.7797,"063, 038, 077",Lolos
+0.75,Medium Threshold,Jelaskan profil singkat SMK Taruna Warmadewa.,0.7998,"001, 006, 005",Lolos
+0.75,Medium Threshold,Informasi apa saja yang tersedia mengenai profil sekolah SMK Taruna Warmadewa?,0.7906,"081, 001, 034",Lolos
+0.75,Medium Threshold,Apa saja kegiatan ekstrakurikuler yang tersedia untuk siswa SMK Taruna Warmadewa?,0.7663,"007, 034, 053",Lolos
+0.75,Medium Threshold,Apa peran alumni SMK Taruna Warmadewa di dunia kerja?,0.7810,"100, 087, 005",Lolos
+0.75,Medium Threshold,Bagaimana prospek karir lulusan DKV SMK Taruna Warmadewa?,0.7594,"100, 060, 014",Lolos
+0.75,Medium Threshold,Bagaimana lingkungan belajar di SMK Taruna Warmadewa?,0.7706,"034, 081, 098",Lolos
+0.75,Medium Threshold,Tentang profil SMK Taruna Warmadewa?,0.7660,"006, 001, 002",Lolos
+0.75,Medium Threshold,Lowongan kerja lulusan SMK Taruna Warmadewa?,0.7900,"100, 072, 001",Lolos
+0.75,Medium Threshold,Bagaimana struktur organisasi SMK Taruna Warmadewa?,0.7920,"004, 001, 005",Lolos
+0.75,Medium Threshold,Fasilitas apa saja yang tersedia untuk jurusan Perhotelan di SMK Taruna Warmadewa?,0.7922,"034, 007, 063",Lolos
+0.75,Medium Threshold,Apa saja kegiatan ekstrakurikuler yang ditawarkan di SMK Taruna Warmadewa?,0.7754,"007, 034, 053",Lolos
+0.75,Medium Threshold,Apa saja kegiatan ekstrakurikuler di SMK Taruna Warmadewa?,0.7524,"007, 034, 006",Lolos
+0.75,Medium Threshold,Bagaimana cara SMK Taruna Warmadewa mempersiapkan siswanya untuk dunia kerja?,0.7630,"005, 006, 087",Lolos
+0.75,Medium Threshold,Apakah ada ekstrakurikuler yang relevan dengan jurusan DKV di sana?,0.7538,"012, 013, 011",Lolos
+0.75,Medium Threshold,Apakah ada program magang untuk siswa DKV?,0.7727,"055, 092, 014",Lolos
+0.75,Medium Threshold,Jelaskan ruang lingkup karir lulusan DKV.,0.7509,"014, 092, 060",Lolos
+0.75,Medium Threshold,Bagaimana proses pembelajaran di jurusan Desain Komunikasi Visual?,0.7503,"011, 012, 013",Lolos
+0.75,Medium Threshold,Bagaimana prospek lulusan perhotelan di masa depan?,0.7881,"017, 093, 018",Lolos
+0.75,Medium Threshold,Apakah ada program magang yang tersedia untuk siswa SMK DKV?,0.7626,"055, 014, 092",Lolos
+0.75,Medium Threshold,Sebutkan beberapa jenis pekerjaan yang bisa ditekuni lulusan Perhotelan.,0.7620,"017, 093, 016",Lolos
+0.75,Medium Threshold,Apa perbedaan antara jurusan Perhotelan dan Pariwisata?,0.7507,"015, 018, 016",Lolos
+0.75,Medium Threshold,Apa saja bidang pekerjaan yang tersedia bagi lulusan SMK Perhotelan?,0.7610,"017, 093, 016",Lolos
+0.75,Medium Threshold,Apa saja mata pelajaran yang paling diminati di jurusan Perhotelan?,0.7940,"016, 023, 024",Lolos
+0.75,Medium Threshold,Apa saja mata kuliah pilihan di semester awal DKV?,0.7736,"012, 020, 021",Lolos
+0.75,Medium Threshold,Kegiatan ekstrakurikuler apa saja yang tersedia untuk siswa SMK Taruna Warmadewa?,0.7734,"007, 034, 053",Lolos
+0.75,Medium Threshold,Bagaimana kurikulum DKV di kelas XI dibandingkan dengan kelas XII?,0.7504,"020, 021, 019",Lolos
+0.75,Medium Threshold,Apa saja perangkat lunak desain yang umum diajarkan di SMK DKV?,0.7942,"059, 029, 012",Lolos
+0.75,Medium Threshold,Apa saja kegiatan ekstrakurikuler yang tersedia di SMK Taruna Warmadewa?,0.7645,"007, 034, 053",Lolos
+0.75,Medium Threshold,Keterampilan apa saja yang penting dikuasai siswa SMK Perhotelan?,0.7879,"016, 022, 023",Lolos
+0.75,Medium Threshold,Bagaimana prospek kerja lulusan SMK Perhotelan di industri pariwisata?,0.7896,"017, 093, 018",Lolos
+0.75,Medium Threshold,Apa saja mata pelajaran pilihan yang tersedia untuk jurusan Perhotelan di SMK Taruna Warmadewa?,0.7993,"023, 024, 022",Lolos
+0.75,Medium Threshold,Apa saja syarat masuk untuk jurusan DKV di SMK Taruna Warmadewa?,0.7724,"042, 007, 041",Lolos
+0.75,Medium Threshold,Apa saja jenis-jenis pekerjaan yang bisa digeluti lulusan DKV setelah memahami dasar-dasarnya?,0.7927,"092, 014, 060",Lolos
+0.75,Medium Threshold,Jelaskan fungsi utama dari sebuah desain brief dalam proyek kreatif.,0.7767,"027, 026, 028",Lolos
+0.75,Medium Threshold,Apa saja elemen penting yang harus disertakan dalam sebuah desain brief agar efektif?,0.7885,"027, 021, 026",Lolos
+0.75,Medium Threshold,Apa yang dimaksud dengan industri kreatif dan peran lulusan DKV di dalamnya?,0.7831,"092, 014, 012",Lolos
+0.75,Medium Threshold,Bagaimana cara memilih perangkat lunak desain yang tepat untuk kebutuhan DKV?,0.7575,"059, 029, 013",Lolos
+0.75,Medium Threshold,Apakah ada fasilitas penunjang karir bagi lulusan SMK Taruna Warmadewa?,0.7994,"034, 100, 055",Lolos
+0.75,Medium Threshold,Apa saja peluang karir yang menjanjikan setelah menempuh pendidikan di SMK Taruna Warmadewa?,0.7994,"100, 007, 005",Lolos
+0.75,Medium Threshold,"Selain lab, apa saja sarana penunjang pembelajaran di SMK Taruna Warmadewa?",0.7824,"035, 034, 007",Lolos
+0.75,Medium Threshold,Bagaimana fasilitas praktik di jurusan Perhotelan SMK Taruna Warmadewa?,0.7680,"063, 077, 036",Lolos
+0.75,Medium Threshold,Apakah siswa Perhotelan memiliki kesempatan praktik di restoran luar sekolah?,0.7800,"063, 038, 077",Lolos
+0.80,Medium Threshold,Apa saja tahun-tahun penting dalam sejarah berdirinya SMK Taruna Warmadewa?,0.8378,"002, 001, 005",Lolos
+0.80,Medium Threshold,Program studi apa saja yang pertama kali dibuka di SMK Taruna Warmadewa saat didirikan?,0.8238,"007, 034, 010",Lolos
+0.80,Medium Threshold,Bagaimana cara menuju kampus SMK Taruna Warmadewa?,0.8295,"003, 049, 001",Lolos
+0.80,Medium Threshold,Jelaskan tentang visi misi SMK Taruna Warmadewa secara umum.,0.8447,"006, 005, 001",Lolos
+0.80,Medium Threshold,Bagaimana SMK Taruna Warmadewa mengimplementasikan visinya dalam kegiatan belajar mengajar?,0.8025,"005, 006, 054",Lolos
+0.80,Medium Threshold,Apa saja program unggulan yang ditawarkan oleh SMK Taruna Warmadewa?,0.8461,"007, 034, 081",Lolos
+0.80,Medium Threshold,Apakah ada jurusan lain selain DKV dan Perhotelan di SMK Taruna Warmadewa?,0.8291,"007, 072, 005",Lolos
+0.80,Medium Threshold,Bagaimana sistem penerimaan siswa baru di SMK Taruna Warmadewa?,0.8099,"042, 041, 040",Lolos
+0.80,Medium Threshold,Apa saja kriteria kelulusan untuk siswa SMK Taruna Warmadewa?,0.8453,"087, 100, 042",Lolos
+0.80,Medium Threshold,Sekolah ini punya berapa jurusan?,0.8458,"007, 081, 001",Lolos
+0.80,Medium Threshold,Apakah SMK Taruna Warmadewa menawarkan jurusan selain yang umum?,0.8361,"007, 001, 072",Lolos
+0.80,Medium Threshold,"Selain perhotelan, jurusan apa lagi yang ada di SMK Taruna Warmadewa?",0.8209,"007, 034, 023",Lolos
+0.80,Medium Threshold,Apa saja software yang umum digunakan dalam DKV?,0.8379,"059, 029, 012",Lolos
+0.80,Medium Threshold,Bagaimana prospek karir lulusan DKV di industri kreatif?,0.8326,"092, 014, 060",Lolos
+0.80,Medium Threshold,Apakah ada jalur karir spesifik yang menjanjikan setelah lulus DKV?,0.8019,"092, 014, 060",Lolos
+0.80,Medium Threshold,Jelaskan apa saja mata pelajaran yang diajarkan di program studi Perhotelan.,0.8161,"016, 023, 022",Lolos
+0.80,Medium Threshold,Bagaimana prospek karir lulusan perhotelan?,0.8455,"017, 093, 018",Lolos
+0.80,Medium Threshold,Apa saja mata pelajaran utama di SMK Taruna Warmadewa jurusan Perhotelan?,0.8162,"023, 022, 024",Lolos
+0.80,Medium Threshold,Bagaimana prospek karir setelah menyelesaikan pendidikan di DKV?,0.8111,"014, 092, 060",Lolos
+0.80,Medium Threshold,Tingkatan kelas apa saja yang ada di SMK Taruna Warmadewa?,0.8371,"007, 044, 005",Lolos
+0.80,Medium Threshold,Adakah mata pelajaran praktik tambahan untuk jurusan Perhotelan di kelas XI?,0.8290,"023, 024, 022",Lolos
+0.80,Medium Threshold,Apa saja mata pelajaran teori dan konsep desain yang diajarkan di kelas XII DKV?,0.8118,"021, 020, 019",Lolos
+0.80,Medium Threshold,Apa saja kompetensi yang harus dikuasai siswa kelas X Perhotelan?,0.8187,"022, 024, 016",Lolos
+0.80,Medium Threshold,Apa saja peluang kerja bagi lulusan Perhotelan setelah lulus?,0.8130,"017, 093, 016",Lolos
+0.80,Medium Threshold,Materi apa saja yang diajarkan di mata pelajaran Tata Boga untuk kelas XI Perhotelan?,0.8157,"023, 022, 024",Lolos
+0.80,Medium Threshold,Bagaimana kurikulum praktik di kelas XII Perhotelan?,0.8141,"024, 023, 063",Lolos
+0.80,Medium Threshold,Keterampilan apa yang paling ditekankan pada siswa kelas XII DKV?,0.8102,"021, 020, 019",Lolos
+0.80,Medium Threshold,Apa saja software desain yang umum diajarkan untuk siswa DKV?,0.8430,"059, 029, 012",Lolos
+0.80,Medium Threshold,Apa saja peluang karir setelah lulus dari jurusan Perhotelan?,0.8204,"017, 093, 018",Lolos
+0.80,Medium Threshold,Keterampilan apa saja yang diajarkan dalam jurusan DKV yang bisa relevan dengan dunia kerja?,0.8065,"012, 014, 013",Lolos
+0.80,Medium Threshold,Apa saja mata pelajaran wajib di jurusan Perhotelan?,0.8255,"016, 023, 022",Lolos
+0.80,Medium Threshold,Peluang karir apa saja yang tersedia bagi lulusan DKV?,0.8155,"060, 014, 092",Lolos
+0.80,Medium Threshold,Apakah SMK Taruna Warmadewa memiliki asrama yang nyaman untuk siswa?,0.8430,"067, 034, 081",Lolos
+0.80,Medium Threshold,Bagaimana sarana dan prasarana di SMK Taruna Warmadewa untuk mendukung praktik siswa?,0.8247,"034, 081, 087",Lolos
+0.80,Medium Threshold,Apa saja keunggulan jurusan DKV di SMK Taruna Warmadewa dibandingkan sekolah lain?,0.8072,"081, 013, 070",Lolos
+0.80,Medium Threshold,Apakah ada unit usaha hotel yang dikelola langsung oleh sekolah untuk keperluan praktik?,0.8120,"063, 036, 077",Lolos
+0.80,Medium Threshold,Prospek karir lulusan SMK Taruna Warmadewa setelah lulus?,0.8446,"100, 007, 005",Lolos
+0.80,Medium Threshold,Bagaimana proses pendaftaran siswa baru di SMK Taruna Warmadewa?,0.8213,"041, 042, 040",Lolos
+0.80,Medium Threshold,Bagaimana jenjang karir lulusan SMK Taruna Warmadewa?,0.8477,"100, 087, 007",Lolos
+0.80,Medium Threshold,Apakah ada fasilitas untuk kegiatan ekstrakurikuler non-olahraga?,0.8153,"053, 039, 034",Lolos
+0.80,Medium Threshold,Bagaimana cara mendaftar beasiswa di SMK Taruna Warmadewa?,0.8293,"041, 047, 042",Lolos
+0.80,Medium Threshold,Apakah ada biaya pendaftaran yang perlu dibayarkan?,0.8275,"043, 042, 040",Lolos
+0.80,Medium Threshold,Kurikulum seperti apa yang diterapkan di SMK Taruna Warmadewa?,0.8237,"007, 054, 001",Lolos
+0.80,Medium Threshold,Bagaimana prospek kerja lulusan DKV setelah tamat?,0.8335,"092, 014, 060",Lolos
+0.80,Medium Threshold,Apakah ada beasiswa yang tersedia untuk membantu biaya pendidikan?,0.8102,"047, 044, 046",Lolos
+0.80,Medium Threshold,Apa saja komponen biaya pendidikan di SMK Taruna Warmadewa?,0.8493,"044, 034, 045",Lolos
+0.80,Medium Threshold,Bagaimana sistem pembayaran biaya sekolah per semester di SMK Taruna Warmadewa?,0.8438,"044, 045, 047",Lolos
+0.80,Medium Threshold,Bagaimana sistem pembayaran biaya pendidikan di SMK Taruna Warmadewa?,0.8063,"044, 047, 045",Lolos
+0.80,Medium Threshold,Bagaimana prospek karir lulusan jurusan Perhotelan di pasar kerja global?,0.8368,"017, 093, 018",Lolos
+0.80,Medium Threshold,Adakah program keringanan biaya sekolah di SMK Taruna Warmadewa?,0.8154,"047, 044, 034",Lolos
+0.85,High Confidence Threshold,Apa saja visi dan misi awal saat SMK Taruna Warmadewa didirikan?,0.8542,"006, 005, 001",Lolos
+0.85,High Confidence Threshold,Apa saja jurusan yang ditawarkan di SMK Taruna Warmadewa dan sejak kapan?,0.8592,"007, 002, 001",Lolos
+0.85,High Confidence Threshold,Lokasi persis kampus SMK Taruna Warmadewa di mana ya?,0.8831,"003, 049, 081",Lolos
+0.85,High Confidence Threshold,Apakah SMK Taruna Warmadewa memiliki program magang untuk lulusannya?,0.8953,"055, 007, 100",Lolos
+0.85,High Confidence Threshold,Siapa saja jajaran pimpinan di SMK Taruna Warmadewa?,0.8675,"004, 001, 048",Lolos
+0.85,High Confidence Threshold,Bagaimana sejarah berdirinya SMK Taruna Warmadewa?,0.8533,"002, 001, 003",Lolos
+0.85,High Confidence Threshold,Apa saja kegiatan ekstrakurikuler yang ditawarkan?,0.8630,"053, 070, 010",Lolos
+0.85,High Confidence Threshold,Apakah ada program beasiswa untuk siswa SMK Taruna Warmadewa?,0.8722,"047, 044, 001",Lolos
+0.85,High Confidence Threshold,Bagaimana jadwal praktik di jurusan Perhotelan?,0.8606,"063, 077, 016",Lolos
+0.85,High Confidence Threshold,Fasilitas apa saja yang tersedia di sekolah?,0.8850,"034, 038, 035",Lolos
+0.85,High Confidence Threshold,Di mana lokasi SMK Taruna Warmadewa dan bagaimana cara mendaftar?,0.8680,"003, 049, 041",Lolos
+0.85,High Confidence Threshold,Ada informasi tentang beasiswa di SMK Taruna Warmadewa?,0.8722,"047, 044, 042",Lolos
+0.85,High Confidence Threshold,Bagaimana prospek karir lulusan DKV?,0.8554,"014, 060, 092",Lolos
+0.85,High Confidence Threshold,Bagaimana kurikulum di jurusan Perhotelan?,0.8596,"016, 063, 024",Lolos
+0.85,High Confidence Threshold,Apa saja mata pelajaran utama di jurusan DKV?,0.8714,"012, 011, 020",Lolos
+0.85,High Confidence Threshold,Apa saja prospek karir lulusan Perhotelan?,0.8600,"017, 093, 018",Lolos
+0.85,High Confidence Threshold,Bagaimana peluang karir lulusan perhotelan di luar negeri?,0.8800,"093, 017, 018",Lolos
+0.85,High Confidence Threshold,Bagaimana kurikulum di kelas XI untuk program studi DKV?,0.8570,"020, 021, 019",Lolos
+0.85,High Confidence Threshold,Sebutkan mata pelajaran wajib untuk siswa kelas XII DKV.,0.8886,"021, 020, 019",Lolos
+0.85,High Confidence Threshold,Apa saja mata pelajaran pilihan yang tersedia untuk jurusan DKV di kelas XII?,0.8921,"021, 020, 019",Lolos
+0.85,High Confidence Threshold,Sebutkan mata pelajaran wajib untuk siswa kelas X jurusan Perhotelan.,0.8734,"022, 023, 024",Lolos
+0.85,High Confidence Threshold,Apakah ada mata pelajaran pilihan di kelas X Perhotelan?,0.8711,"022, 023, 024",Lolos
+0.85,High Confidence Threshold,Apa saja pilihan mata pelajaran produktif untuk siswa kelas XI Perhotelan?,0.8938,"023, 024, 022",Lolos
+0.85,High Confidence Threshold,Bagaimana sistem seleksi masuk di SMK Taruna Warmadewa?,0.8800,"042, 041, 072",Lolos
+0.85,High Confidence Threshold,Jelaskan ruang lingkup mata pelajaran Food and Beverage Services.,0.8706,"033, 022, 016",Lolos
+0.85,High Confidence Threshold,"Selain lab, fasilitas apa saja yang tersedia untuk menunjang pembelajaran di SMK Taruna Warmadewa?",0.8554,"034, 035, 007",Lolos
+0.85,High Confidence Threshold,Bagaimana prospek karir lulusan jurusan Perhotelan di industri pariwisata?,0.8523,"017, 018, 093",Lolos
+0.85,High Confidence Threshold,Informasi pendaftaran tahun ajaran baru SMK Taruna Warmadewa?,0.8530,"040, 041, 044",Lolos
+0.85,High Confidence Threshold,Persyaratan umum untuk mendaftar di SMK Taruna Warmadewa?,0.8906,"042, 041, 040",Lolos
+0.85,High Confidence Threshold,Apa saja syarat pendaftaran di SMK Taruna Warmadewa?,0.8998,"042, 041, 040",Lolos
+0.85,High Confidence Threshold,Apakah ada informasi mengenai kegiatan ekstrakurikuler di sekolah ini?,0.8593,"053, 097, 086",Lolos
+0.85,High Confidence Threshold,Apakah ada program beasiswa untuk calon siswa SMK Taruna Warmadewa?,0.8722,"047, 044, 042",Lolos
+0.85,High Confidence Threshold,Fasilitas apa saja yang tersedia di SMK Taruna Warmadewa untuk praktik siswa?,0.8843,"034, 007, 035",Lolos
+0.85,High Confidence Threshold,Bagaimana cara mendaftar di SMK Taruna Warmadewa tahun ajaran depan?,0.8982,"041, 040, 042",Lolos
+0.85,High Confidence Threshold,Bagaimana proses pendaftaran di SMK Taruna Warmadewa?,0.8890,"041, 042, 040",Lolos
+0.85,High Confidence Threshold,Apakah ada beasiswa untuk siswa SMK Taruna Warmadewa?,0.8837,"047, 044, 001",Lolos
+0.85,High Confidence Threshold,Bagaimana cara menuju SMK Taruna Warmadewa?,0.8575,"003, 049, 001",Lolos
+0.85,High Confidence Threshold,Apakah ada peta lokasi SMK Taruna Warmadewa?,0.8535,"049, 003, 081",Lolos
+0.85,High Confidence Threshold,Kurikulum apa saja yang diajarkan di SMK Taruna Warmadewa?,0.8785,"007, 001, 054",Lolos
+0.85,High Confidence Threshold,Bagaimana status akreditasi SMK Taruna Warmadewa?,0.8955,"078, 001, 081",Lolos
+0.85,High Confidence Threshold,Apakah ada program beasiswa bagi siswa berprestasi di SMK Taruna Warmadewa?,0.8678,"047, 087, 044",Lolos
+0.85,High Confidence Threshold,Apa saja mata pelajaran produktif yang diajarkan di jurusan DKV?,0.8696,"012, 011, 013",Lolos
+0.85,High Confidence Threshold,Apa saja prinsip dasar yang dipegang teguh oleh SMK Taruna Warmadewa?,0.8884,"054, 005, 006",Lolos
+0.85,High Confidence Threshold,Bagaimana prinsip Tri Hita Karana diterapkan dalam kegiatan sehari-hari di SMK Taruna Warmadewa?,0.8595,"056, 054, 006",Lolos
+0.85,High Confidence Threshold,Jelaskan konsep Sapta Bayu dalam konteks SMKN Taruna Warmadewa.,0.8579,"057, 054, 001",Lolos
+0.85,High Confidence Threshold,Apa saja mata pelajaran praktik yang diajarkan di jurusan DKV?,0.8523,"012, 011, 013",Lolos
+0.85,High Confidence Threshold,Bagaimana proses pendaftaran calon siswa di SMK Taruna Warmadewa?,0.8552,"041, 042, 040",Lolos
+0.85,High Confidence Threshold,Apakah SMK Taruna Warmadewa memiliki program beasiswa untuk siswa berprestasi?,0.8836,"047, 087, 081",Lolos
+0.85,High Confidence Threshold,Bahasa asing apa saja yang umum diajarkan untuk siswa SMK Perhotelan?,0.8696,"062, 061, 023",Lolos
+0.85,High Confidence Threshold,Bagaimana sistem pembelajaran di jurusan DKV?,0.8503,"012, 011, 013",Lolos
+0.90,High Confidence Threshold,Apa saja program studi yang ditawarkan di SMK Taruna Warmadewa?,0.9140,"007, 034, 001",Lolos
+0.90,High Confidence Threshold,Fasilitas apa saja yang tersedia di SMK Taruna Warmadewa untuk mendukung pembelajaran?,0.9184,"034, 007, 081",Lolos
+0.90,High Confidence Threshold,Apakah SMK Taruna Warmadewa memiliki program beasiswa?,0.9079,"047, 044, 001",Lolos
+0.90,High Confidence Threshold,Jalan apa lokasi SMK Taruna Warmadewa?,0.9207,"003, 049, 001",Lolos
+0.90,High Confidence Threshold,Apa saja fasilitas yang ada di SMK Taruna Warmadewa?,0.9785,"034, 007, 081",Lolos
+0.90,High Confidence Threshold,Fasilitas apa saja yang tersedia di SMK Taruna Warmadewa?,0.9616,"034, 007, 081",Lolos
+0.90,High Confidence Threshold,Bagaimana cara mendaftar di SMK Taruna Warmadewa?,0.9296,"041, 042, 040",Lolos
+0.90,High Confidence Threshold,Apa saja visi misi SMK Taruna Warmadewa?,0.9420,"005, 006, 001",Lolos
+0.90,High Confidence Threshold,Apa saja nilai-nilai yang dipegang teguh oleh SMK Taruna Warmadewa?,0.9190,"054, 005, 081",Lolos
+0.90,High Confidence Threshold,Apa saja program studi yang ditawarkan oleh SMK Taruna Warmadewa?,0.9130,"007, 034, 001",Lolos
+0.90,High Confidence Threshold,Di mana lokasi SMK Taruna Warmadewa?,0.9555,"003, 049, 001",Lolos
+0.90,High Confidence Threshold,Apa saja mata pelajaran yang diajarkan di jurusan DKV?,0.9251,"012, 011, 013",Lolos
+0.90,High Confidence Threshold,Apa saja fasilitas yang tersedia di SMK Taruna Warmadewa untuk mendukung kegiatan belajar mengajar?,0.9243,"034, 081, 007",Lolos
+0.90,High Confidence Threshold,Bagaimana cara mendaftar menjadi siswa di SMK Taruna Warmadewa?,0.9097,"041, 042, 040",Lolos
+0.90,High Confidence Threshold,Apa saja jurusan yang ditawarkan di SMK Taruna Warmadewa?,0.9553,"007, 034, 001",Lolos
+0.90,High Confidence Threshold,Apakah ada informasi tentang biaya kuliah di SMK Taruna Warmadewa?,0.9147,"044, 001, 072",Lolos
+0.90,High Confidence Threshold,Bagaimana cara mendaftar ke SMK Taruna Warmadewa?,0.9308,"041, 042, 040",Lolos
+0.90,High Confidence Threshold,Berapa biaya SPP di SMK Taruna Warmadewa?,0.9159,"044, 045, 070",Lolos
+0.90,High Confidence Threshold,Kapan dibuka kesempatan untuk mendaftar ke SMK Taruna Warmadewa?,0.9049,"040, 041, 042",Lolos
+0.90,High Confidence Threshold,Bagaimana prospek karir lulusan jurusan Perhotelan?,0.9045,"017, 018, 093",Lolos
+0.90,High Confidence Threshold,Apakah ada kegiatan ekstrakurikuler yang bisa diikuti siswa?,0.9056,"053, 097, 086",Lolos
+0.90,High Confidence Threshold,Di mana lokasi kampus SMK Taruna Warmadewa?,0.9189,"003, 049, 001",Lolos
+0.90,High Confidence Threshold,Apa saja jurusan yang tersedia di SMK Taruna Warmadewa?,0.9647,"007, 034, 001",Lolos
+0.90,High Confidence Threshold,Fasilitas apa saja yang dimiliki SMK Taruna Warmadewa?,0.9637,"034, 007, 081",Lolos
+0.90,High Confidence Threshold,Berapa biaya pendaftaran masuk SMK Taruna Warmadewa?,0.9186,"044, 041, 042",Lolos
+0.90,High Confidence Threshold,Nomor telepon kantor SMK Taruna Warmadewa berapa ya?,0.9161,"099, 003, 049",Lolos
+0.90,High Confidence Threshold,Gimana sih alamat lengkap SMK Taruna Warmadewa?,0.9187,"003, 049, 001",Lolos
+0.90,High Confidence Threshold,Nomor telepon sekolah SMK Taruna Warmadewa berapa?,0.9408,"099, 003, 044",Lolos
+0.90,High Confidence Threshold,Berapa biaya pendaftaran untuk masuk SMK Taruna Warmadewa?,0.9264,"044, 041, 042",Lolos
+0.90,High Confidence Threshold,Bagaimana nilai-nilai utama yang dijunjung oleh SMK Taruna Warmadewa?,0.9020,"054, 081, 005",Lolos
+0.90,High Confidence Threshold,Fasilitas apa saja yang tersedia di SMK Taruna Warmadewa untuk mendukung kegiatan siswa?,0.9173,"034, 007, 081",Lolos
+0.90,High Confidence Threshold,Apakah SMK Taruna Warmadewa memiliki program magang kerja?,0.9039,"055, 007, 072",Lolos
+0.90,High Confidence Threshold,Apa keunggulan SMK Taruna Warmadewa dibandingkan sekolah lain?,0.9574,"081, 070, 087",Lolos
+0.90,High Confidence Threshold,Bagaimana cara mendaftar menjadi siswa SMK Taruna Warmadewa?,0.9130,"041, 042, 040",Lolos
+0.90,High Confidence Threshold,Apa saja prospek karir setelah lulus dari jurusan DKV?,0.9030,"014, 092, 013",Lolos
+0.90,High Confidence Threshold,Bagaimana prosedur pendaftaran untuk siswa baru?,0.9072,"041, 042, 040",Lolos
+0.90,High Confidence Threshold,Apa saja keunggulan SMK Taruna Warmadewa yang membuat sekolah ini diminati?,0.9461,"081, 070, 001",Lolos
+0.90,High Confidence Threshold,Kurikulum apa saja yang diajarkan di jurusan DKV?,0.9171,"012, 011, 013",Lolos
+0.90,High Confidence Threshold,Apa saja mata pelajaran yang umum diajarkan di jurusan DKV?,0.9008,"012, 011, 020",Lolos
+0.90,High Confidence Threshold,Bagaimana prospek kerja lulusan jurusan DKV setelah selesai sekolah?,0.9005,"014, 092, 060",Lolos
+0.90,High Confidence Threshold,Apa saja jurusan yang ada di SMK Taruna Warmadewa?,0.9770,"007, 034, 001",Lolos
+0.90,High Confidence Threshold,Informasi mengenai persyaratan masuk SMK Taruna Warmadewa?,0.9110,"042, 041, 072",Lolos
+0.90,High Confidence Threshold,Syarat pendaftaran untuk masuk ke SMK Taruna Warmadewa?,0.9189,"042, 041, 040",Lolos
+0.90,High Confidence Threshold,Bagaimana prospek kerja lulusan jurusan DKV?,0.9310,"014, 060, 013",Lolos
+0.90,High Confidence Threshold,Apa saja mata pelajaran pilihan yang bisa diambil oleh siswa kelas X DKV?,0.9016,"019, 020, 021",Lolos
+0.90,High Confidence Threshold,Mata pelajaran apa saja yang diajarkan di jurusan Perhotelan kelas X?,0.9218,"022, 024, 023",Lolos
+0.90,High Confidence Threshold,Apa saja mata pelajaran pilihan yang tersedia untuk kelas XII DKV?,0.9380,"021, 020, 019",Lolos
+0.90,High Confidence Threshold,Mata pelajaran apa saja yang umum diambil oleh siswa kelas XII jurusan perhotelan?,0.9189,"024, 023, 022",Lolos
+0.90,High Confidence Threshold,Apa saja fasilitas yang dimiliki SMK Taruna Warmadewa?,0.9786,"034, 081, 007",Lolos
+0.90,High Confidence Threshold,Apa saja keunggulan sekolah kejuruan seperti SMK Taruna Warmadewa?,0.9174,"081, 070, 034",Lolos
