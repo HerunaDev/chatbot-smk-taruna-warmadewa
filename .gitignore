@@ -2,7 +2,6 @@
 *.npz
 *.pkl
 *.npy
-logs/
 ngrok/
 __pycache__/
 .pytest_cache/
