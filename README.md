@@ -2,6 +2,68 @@
 
 WhatsApp (Fonnte) -> Flask webhook -> RAG (embedding + LLM via aivene) -> balasan.
 
+## Peta File (navigasi)
+```
+.
+├── app_fonnte.py          # titik masuk: server Flask + webhook + /test + /stats
+├── fonnte_handler.py      # kirim/terima pesan WhatsApp via Fonnte
+├── rag_engine.py          # inti RAG: embedding, retrieval, threshold, LLM
+├── smalltalk.py           # sapaan/basa-basi (tanpa API)
+├── memory.py              # riwayat percakapan singkat per pengguna
+├── security.py            # secret, masking nomor, rate limit, dedupe
+├── chat_cli.py            # tes chatbot di terminal
+├── kb_manager.py          # CRUD knowledge base + versioning
+├── admin_kb.py            # route dashboard admin (/admin/*)
+├── unanswered.py          # pertanyaan "belum terjawab" dari log
+├── knowledge_base_smk_taruna_warmadewa.csv   # data KB (9 kolom)
+├── templates/             # admin_kb.html, admin_login.html
+├── static/admin/          # admin.css, admin.js, icons.js, fonts/
+├── tests/                 # pytest (offline)
+├── pengujian/             # skrip, dataset, dan hasil pengujian skripsi
+├── logs/                  # conversations.jsonl
+├── .env.example           # contoh konfigurasi
+└── requirements.txt
+```
+
+### Aplikasi utama
+| File | Fungsi | Terhubung ke |
+|---|---|---|
+| `app_fonnte.py` | Server Flask/waitress, endpoint `/webhook`, `/test`, `/stats`, daftarkan blueprint admin | `fonnte_handler`, `rag_engine`, `memory`, `security`, `admin_kb` |
+| `fonnte_handler.py` | Kirim balasan ke WhatsApp lewat API Fonnte | `app_fonnte` |
+| `rag_engine.py` | Embedding, skor retrieval, threshold 0.75, prompt LLM, hitung token/biaya | `kb_manager`, `smalltalk`, KB CSV, cache `kb_embeddings_cache.npz` |
+| `smalltalk.py` | Balasan langsung untuk sapaan | `rag_engine` |
+| `memory.py` | Memori 3 giliran / 30 menit untuk pertanyaan lanjutan | `app_fonnte` |
+| `security.py` | Perbandingan aman, masking nomor, rate limit 10/menit, dedupe | `app_fonnte`, `admin_kb` |
+| `chat_cli.py` | Uji percakapan tanpa WhatsApp | `rag_engine`, `memory` |
+
+### Knowledge Base & dashboard admin
+| File | Fungsi | Terhubung ke |
+|---|---|---|
+| `knowledge_base_smk_taruna_warmadewa.csv` | Data KB (hanya baris `AKTIF` dipakai chatbot) | `kb_manager`, `rag_engine` |
+| `kb_manager.py` | Tambah/edit/nonaktifkan/pulihkan, import/export CSV, backup `.csv.bak` | CSV KB; dipakai `rag_engine` & `admin_kb` |
+| `admin_kb.py` | Route + API JSON dashboard (login, CSRF, lokal saja) | `kb_manager`, `rag_engine`, `security`, `unanswered`, `templates/`, `static/admin/` |
+| `unanswered.py` | Baca log, ambil status `no_match`, kelompokkan | `logs/conversations.jsonl` |
+| `templates/admin_kb.html`, `admin_login.html` | Halaman dashboard & login | `admin_kb` |
+| `static/admin/admin.js`, `admin.css`, `icons.js`, `fonts/` | Antarmuka dashboard (tanpa CDN) | `templates/admin_kb.html` |
+
+### Pengujian skripsi (`pengujian/`)
+Jalankan dari **root proyek**, mis. `python pengujian/1_cosine.py`.
+
+| File | Pengujian | Dataset | Hasil (`hasil/`) |
+|---|---|---|---|
+| `1_cosine.py` | Cosine Similarity | `dataset_cosine.csv` | `cosine.csv`, `cosine_luar_cakupan.csv` |
+| `2_ground_truth.py` | Ground Truth (juga menyiapkan data RAGAS) | `dataset_uji.csv` (100 soal) | `ground_truth.csv`, `ragas_input.json` |
+| `3_ragas.py` | RAGAS (jalankan setelah `2_`) | `ragas_input.json` | `ragas_per_soal.csv` |
+| `4_gcr.py` | Goal Completion Rate | `dataset_gcr.csv` (100 soal) | `gcr.csv` |
+| `5a_blackbox_batasan.py` | Black box batasan sistem (offline, API dipalsukan) | `dataset_uji.json` | - |
+| `5b_blackbox_rag.py` | Black box sistem RAG | `dataset_uji.json` | `blackbox_rag.csv` |
+| `cari_pertanyaan.py` | Utilitas: cari pertanyaan uji pada pita skor tertentu | - | - |
+| `_common.py` | Pembantu bersama (bukan skrip uji) | `dataset_uji.json` | - |
+| `hasil/old_cosine.csv` | Arsip hasil cosine lama (threshold 0.50) | - | - |
+
+### Tes unit (`tests/`)
+`test_app.py` (webhook/endpoint), `test_engine.py` (RAG), `test_kb_manager.py` (KB), `test_kb_sync.py` (sinkron embedding), `test_admin.py` (dashboard), `test_security.py` (keamanan); `conftest.py` = fixture bersama.
+
 ## Setup
 ```bash
 pip install -r requirements.txt
