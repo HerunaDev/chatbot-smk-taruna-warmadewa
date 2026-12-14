@@ -122,13 +122,15 @@ def create_admin_blueprint(engine):
     @bp.post('/api/kb/entries')
     def add():
         d = body()
-        entry = mgr.add(*fields(d), alasan=d.get('alasan') or '', variasi=d.get('variasi'))
+        entry = mgr.add(*fields(d), alasan=d.get('alasan') or '', variasi=d.get('variasi'),
+                        sub_kategori=d.get('sub_kategori'))
         return jsonify(entry=entry, sync=engine.sync_status()), 201
 
     @bp.put('/api/kb/entries/<eid>')
     def edit(eid):
         d = body()
-        entry = mgr.edit(eid, *fields(d), variasi=d.get('variasi'), **optional(d))
+        entry = mgr.edit(eid, *fields(d), variasi=d.get('variasi'),
+                         sub_kategori=d.get('sub_kategori'), **optional(d))
         return jsonify(entry=entry, changed=entry is not None, sync=engine.sync_status())
 
     @bp.post('/api/kb/entries/<eid>/deactivate')

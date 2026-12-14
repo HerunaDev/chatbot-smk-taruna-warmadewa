@@ -15,6 +15,7 @@ HIGH = float(sys.argv[2]) if len(sys.argv) > 2 else 0.55
 N = int(sys.argv[3]) if len(sys.argv) > 3 else 50
 PER_SRC = 2      # maksimal pertanyaan per dokumen sumber (agar tersebar)
 K = 10           # kandidat per panggilan LLM
+INBAND = lambda s: LOW <= s < HIGH or (HIGH >= 1.0 and s >= 0.9999)  # HIGH=1.00 ikut menerima skor 1.0
 
 eng = engine()
 kb = eng.kb[['ID', 'Pertanyaan']].values.tolist()
@@ -44,8 +45,8 @@ for rnd in range(3):                       # sampai 3 putaran bila belum cukup
             if c.lower() in seen or cnt.get(kid, 0) >= PER_SRC: continue
             seen.add(c.lower())
             s = eng.search(c, limit=1)[0]['semantic_score']
-            print(f'[{len(hasil)}/{N}] {s:.4f} {"OK " if LOW <= s < HIGH else "-- "} {c}', flush=True)
-            if LOW <= s < HIGH:
+            print(f'[{len(hasil)}/{N}] {s:.4f} {"OK " if INBAND(s) else "-- "} {c}', flush=True)
+            if INBAND(s):
                 hasil.append((c, str(kid).zfill(3), s)); cnt[kid] = cnt.get(kid, 0) + 1
             if len(hasil) >= N: break
     if len(hasil) >= N: break

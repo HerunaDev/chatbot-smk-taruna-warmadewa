@@ -6,7 +6,7 @@ from _common import OUT, engine, save
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dataset_uji.csv')
 if not os.path.exists(SRC): sys.exit(f'dataset_uji.csv tidak ditemukan di {SRC}')
 with open(SRC, encoding='utf-8-sig', newline='') as f:
-    GT = [(r['Kategori'], r['Pertanyaan'], r['Ground_Truth'], [r['ID_KB']]) for r in csv.DictReader(f)]
+    GT = [(r['Kategori'], r['Pertanyaan'], r['Ground_Truth'], [r['ID_KB'].strip().zfill(3)]) for r in csv.DictReader(f)]
 print(f'Dataset: {SRC} ({len(GT)} soal)')
 eng = engine()
 print(f'Threshold: {eng.threshold}')

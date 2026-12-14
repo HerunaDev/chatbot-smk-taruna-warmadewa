@@ -23,6 +23,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from kb_manager import KBManager, parse_variasi
+from textnorm import match_key, normalize
 from smalltalk import WELCOME, match_smalltalk
 
 load_dotenv()
@@ -32,7 +33,7 @@ TU_ADDRESS = "SMK Taruna Warmadewa di Jl. Akasia No. 16 Tanjung Bungkak, Denpasa
 
 MSG_NO_MATCH = (
     "Maaf, saya belum menemukan informasi itu. Kamu bisa tanya seputar pendaftaran, "
-    f"jurusan, biaya, fasilitas, mata pelajaran, atau kontak sekolah. Atau berkunjung langsung ke {TU_ADDRESS}."
+    f"jurusan, biaya, fasilitas, mata pelajaran, atau kontak sekolah."
 )
 # Harga API (USD per 1 juta token) & kurs
 PRICE_EMBED_IN = float(os.getenv('PRICE_EMBED_IN', 0.13))
@@ -126,6 +127,7 @@ class _KBState:
     k_mat: np.ndarray
     doc_text: list
     doc_keywords: list
+    exact: dict            # kunci pencocokan -> indeks entri
     signature: str
     built_at: float
 
@@ -216,12 +218,20 @@ class RAGEngine:
             self._save_cache(pruned)
         self.last_embedded = len(missing)
 
+        exact = {}
+        for i, (p, v) in enumerate(zip(pertanyaan, df['Variasi'].tolist())):
+            for t in [p, *parse_variasi(v)]:
+                exact.setdefault(match_key(t), set()).add(i)
+        # kunci yang dimiliki lebih dari satu entri dianggap ambigu -> biarkan embedding yang memutuskan
+        exact = {k: next(iter(v)) for k, v in exact.items() if k and len(v) == 1}
+
         return _KBState(
+            exact=exact,
             kb=df,
             p_mat=_unit_rows(np.stack([pruned[k] for k in keys_p])),
             p_starts=np.asarray(starts, dtype=np.int64),
             k_mat=_unit_rows(np.stack([pruned[k] for k in keys_k])),
-            doc_text=(df['Pertanyaan'] + ' ' + df['Jawaban']).tolist(),
+            doc_text=[normalize(t) for t in df['Pertanyaan'] + ' ' + df['Variasi'] + ' ' + df['Jawaban']],
             doc_keywords=[keyword_set(f"{p} {k}") for p, k in zip(pertanyaan, kategori)],
             signature=KBManager.signature_of(rows),
             built_at=time.time(),
@@ -327,6 +337,7 @@ class RAGEngine:
     def _score(self, query):
         """Skor semua dokumen untuk satu query. Raises EmbeddingError jika embedding gagal."""
         st = self._state  # snapshot: aman jika reload terjadi di tengah proses
+        query = normalize(query) or query
         qv = _unit_rows(np.asarray(self._embed_query(query), dtype=np.float32))
         sim_all = st.p_mat @ qv
         starts = st.p_starts
@@ -345,7 +356,7 @@ class RAGEngine:
         qnums = self._extract_numbers(query)
         num = np.array([self._number_match_factor(qnums, t) for t in st.doc_text])
         final = np.where(lex, np.maximum(sem, floor), sem) * num
-        order = np.lexsort((-sem, -final))  # utama: final, tiebreak: sem
+        order = np.lexsort((-sim_p, -sem, -final))  # seri di skor kategori -> pilih pertanyaan termirip
         return st, order, final, sem, sim_p, sim_k, num, lex, var
 
     @staticmethod
@@ -360,8 +371,22 @@ class RAGEngine:
             'num_factor': float(num[i]), 'lexical': bool(lex[i]),
         }
 
+    def _exact_doc(self, query):
+        """Pertanyaan sama dengan Pertanyaan/Variasi (abaikan urutan, slang, kata pengisi)."""
+        st = self._state
+        i = st.exact.get(match_key(query))
+        if i is None:
+            return None
+        row = st.kb.iloc[i]
+        return {'index': i, 'id': row['ID'], 'kategori': row['Kategori'], 'pertanyaan': row['Pertanyaan'],
+                'jawaban': row['Jawaban'], 'versi': row.get('Versi', ''), 'similarity': 1.0, 'semantic_score': 1.0,
+                'matched_field': 'persis', 'num_factor': 1.0, 'lexical': True}
+
     def retrieve(self, query):
         """Raises EmbeddingError jika embedding query gagal."""
+        hit = self._exact_doc(query)
+        if hit:
+            return [hit]
         st, order, final, sem, sim_p, sim_k, num, lex, var = self._score(query)
         best = float(final[order[0]])
         hits = [i for i in order if final[i] >= self.threshold][:self.top_k]
@@ -386,6 +411,12 @@ class RAGEngine:
             d['used'] = d['passed'] and used < self.top_k
             used += d['used']
             out.append(d)
+        hit = self._exact_doc(query)
+        if hit:  # sama seperti retrieve(): cocok persis -> hanya entri itu yang dipakai
+            rest = [{**d, 'used': False} for d in out if d['id'] != hit['id']]
+            out = [{**hit, 'passed': True, 'used': True}, *rest][:limit]
+            for rank, d in enumerate(out, 1):
+                d['rank'] = rank
         return out
 
     # ── Generation ────────────────────────────────────────────
@@ -429,13 +460,13 @@ class RAGEngine:
 
     # ── Pipeline ──────────────────────────────────────────────
 
-    def get_response(self, query, history=None):
+    def get_response(self, query):
         self._tl.u = {'embed_tokens': 0, 'in_tokens': 0, 'out_tokens': 0}
-        resp = self._get_response(query, history)
+        resp = self._get_response(query)
         resp['usage'] = self._usage_summary()
         return resp
 
-    def _get_response(self, query, history=None):
+    def _get_response(self, query):
         query = (query or "").strip()[:self.max_query_chars]
         base = {'retrieved_docs': [], 'top_similarity': 0.0, 'query_used': query}
 
@@ -445,16 +476,18 @@ class RAGEngine:
         if reply:
             return {**base, 'status': 'smalltalk', 'answer': reply}
 
-        standalone = query  # tanpa memori percakapan: history diabaikan
         try:
-            docs = self.retrieve(standalone)
+            docs = self.retrieve(query)
         except EmbeddingError as e:
             logger.error("%s", e)
             return {**base, 'status': 'error', 'answer': MSG_ERROR}
         if not docs:
             return {**base, 'status': 'no_match', 'answer': MSG_NO_MATCH}
 
-        answer = self.generate(standalone, docs)
+        answer = self.generate(query, docs)
+        # Cocok persis: jika LLM gagal/menolak, pakai jawaban knowledge base apa adanya
+        if docs[0]['matched_field'] == 'persis' and (answer is None or answer.lower().startswith('maaf, saya belum')):
+            answer = docs[0]['jawaban']
         if answer is None:
             return {**base, 'status': 'error', 'answer': MSG_ERROR}
 

@@ -40,13 +40,14 @@
     <div class="card">
       <div class="toolbar">
         <div class="search"><svg class="i" data-i="search"></svg>
-          <input id="q" type="search" placeholder="Cari pertanyaan, jawaban, atau ID" aria-label="Cari entri"><kbd>/</kbd></div>
+          <input id="q" type="search" placeholder="Cari entri atau ID" aria-label="Cari entri"><kbd>/</kbd></div>
         <select id="cat" aria-label="Filter kategori"></select>
+        <select id="subf" aria-label="Filter sub kategori"></select>
         <select id="sort" aria-label="Urutkan"><option value="id">Urutkan: ID</option><option value="new">Urutkan: terbaru diubah</option></select>
         <button class="btn primary" id="new"><svg class="i" data-i="plus"></svg>Tambah entri</button>
       </div>
       <div class="tw"><table>
-        <thead><tr><th>ID</th><th>Kategori</th><th>Pertanyaan dan jawaban</th><th>Versi</th><th>Status</th><th>Diubah</th><th><span class="sr">Aksi</span></th></tr></thead>
+        <thead><tr><th>ID</th><th>Kategori</th><th>Sub kategori</th><th>Pertanyaan dan jawaban</th><th>Versi</th><th>Status</th><th>Diubah</th><th><span class="sr">Aksi</span></th></tr></thead>
         <tbody id="tb"></tbody></table></div>
       <div class="pager"><span id="info"></span>
         <span class="grp2"><button class="btn ghost sm" id="prev" aria-label="Halaman sebelumnya"><svg class="i" data-i="chevron-left"></svg></button>
@@ -74,14 +75,18 @@
 
 <!-- Form tambah/edit -->
 <dialog id="dlg" class="modal"><form id="f" method="dialog">
-  <div class="dh"><h3 id="dt"></h3><p id="dsub"></p></div>
+  <div class="dh"><div><h3 id="dt"></h3><p id="dsub"></p></div><button type="button" class="ic" id="dx" aria-label="Tutup"><svg class="i" data-i="x"></svg></button></div>
   <div class="db">
     <div class="banner" id="conf" hidden><svg class="i" data-i="triangle-alert"></svg><div><b>Entri ini berubah saat Anda mengeditnya.</b>
       <div id="confm"></div><div class="row"><button type="button" class="btn ghost sm" id="cfLoad">Muat versi terbaru</button><button type="button" class="btn ghost sm" id="cfForce">Tetap simpan sebagai versi baru</button></div></div></div>
     <label class="f">Kategori<input name="kategori" list="cats" required maxlength="40" autocomplete="off"></label><datalist id="cats"></datalist>
-    <label class="f">Pertanyaan<textarea name="pertanyaan" rows="2" required maxlength="300"></textarea><span class="count" data-for="pertanyaan"></span></label>
-    <label class="f">Jawaban<textarea name="jawaban" rows="6" required maxlength="2000"></textarea><span class="count" data-for="jawaban"></span></label>
-    <label class="f"><span>Variasi pertanyaan <span class="opt">(opsional)</span></span><textarea name="variasi" rows="5" maxlength="6000" placeholder="Satu variasi per baris"></textarea><span class="hint">Cara siswa menulis pertanyaan yang sama: bahasa sehari-hari, singkatan, kata kunci pendek. Maksimal 30 variasi.</span></label>
+    <label class="f">Sub kategori<input name="sub_kategori" list="subs" required maxlength="60" autocomplete="off" placeholder="Contoh: SPP Bulanan"><span class="hint" id="subHint"></span></label><datalist id="subs"></datalist>
+    <div class="banner" id="subSame" hidden role="status"><svg class="i" data-i="info"></svg><div><b id="subSameT"></b><div id="subSameB"></div></div></div>
+    <div class="banner" id="subDup" hidden role="alert"><svg class="i" data-i="triangle-alert"></svg><div><b id="subDupT"></b><div id="subDupB"></div><div class="row"><button type="button" class="btn ghost sm" id="subEdit"></button></div></div></div>
+    <label class="f">Pertanyaan<textarea class="auto" name="pertanyaan" rows="2" required maxlength="300"></textarea><span class="count" data-for="pertanyaan"></span></label>
+    <label class="f">Jawaban<textarea class="auto" name="jawaban" rows="3" required maxlength="2000"></textarea><span class="count" data-for="jawaban"></span></label>
+    <label class="f"><span>Variasi pertanyaan <span class="opt">(opsional)</span></span><textarea class="auto" name="variasi" rows="2" maxlength="6000" placeholder="Satu variasi per baris"></textarea><span class="count" data-for="variasi"></span><span class="hint">Cara siswa menulis pertanyaan yang sama: bahasa sehari-hari, singkatan, kata kunci pendek. Satu variasi per baris, maksimal 30.</span></label>
+    <div class="banner bad" id="varDup" hidden role="alert"><svg class="i" data-i="triangle-alert"></svg><div><b>Pertanyaan atau variasi bentrok dengan entri lain</b><div id="varDupB"></div><div class="hint" style="margin-top:6px;color:inherit">Teks yang sama akan membuat dua entri bersaing saat chatbot mencari jawaban. Ubah atau hapus baris itu.</div></div></div>
     <label class="f"><span>Alasan perubahan <span class="opt">(opsional)</span></span><input name="alasan" maxlength="200" autocomplete="off" placeholder="Contoh: biaya SPP naik sesuai SK yayasan"><span class="hint">Tersimpan di riwayat sebagai catatan siapa pun yang membuka entri ini.</span></label>
     <p class="err" id="de" role="alert"></p>
   </div>
@@ -90,7 +95,7 @@
 
 <!-- Konfirmasi serbaguna -->
 <dialog id="cfm" class="modal"><form id="cf" method="dialog">
-  <div class="dh"><h3 id="cft"></h3><p id="cfb"></p></div>
+  <div class="dh"><div><h3 id="cft"></h3><p id="cfb"></p></div><button type="button" class="ic" id="cfx" aria-label="Tutup"><svg class="i" data-i="x"></svg></button></div>
   <div class="db"><div class="banner" id="cfw" hidden><svg class="i" data-i="info"></svg><div id="cfwt"></div></div>
     <label class="f" id="cfr" hidden>Alasan <span class="opt">(opsional)</span><input id="cfri" maxlength="200" autocomplete="off"></label></div>
   <div class="df"><button type="button" class="btn ghost" id="cfn">Batal</button><button class="btn primary" id="cfy">Ya</button></div>
@@ -98,7 +103,7 @@
 
 <!-- Pratinjau import -->
 <dialog id="ipd" class="modal" style="width:min(640px,calc(100vw - 24px))">
-  <div class="dh"><h3>Pratinjau import</h3><p id="ipf"></p></div>
+  <div class="dh"><div><h3>Pratinjau import</h3><p id="ipf"></p></div><button type="button" class="ic" id="ipx" aria-label="Tutup"><svg class="i" data-i="x"></svg></button></div>
   <div class="db" id="ipb"></div>
   <div class="df"><button class="btn ghost" id="ipc">Batal</button><button class="btn primary" id="ipa">Terapkan perubahan</button></div>
 </dialog>

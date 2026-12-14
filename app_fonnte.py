@@ -23,7 +23,6 @@ from flask import Flask, jsonify, request
 
 from admin_kb import create_admin_blueprint
 from fonnte_handler import FonnteHandler
-from memory import ConversationMemory
 from rag_engine import RAGEngine
 from security import Deduper, RateLimiter, mask_number, safe_equal
 
@@ -62,7 +61,6 @@ def create_app(engine=None, fonnte=None):
     engine = engine or RAGEngine(
         kb_path=os.getenv('KNOWLEDGE_BASE_PATH', 'knowledge_base_smk_taruna_warmadewa.csv'))
     fonnte = fonnte or FonnteHandler()
-    memory = ConversationMemory()
     limiter = RateLimiter(int(os.getenv('RATE_LIMIT_PER_MIN', 10)), 60)
     dedupe = Deduper()
     conv_log = _conversation_logger()
@@ -124,9 +122,7 @@ def create_app(engine=None, fonnte=None):
                 return jsonify(status='ignored', reason='rate_limited'), 200
 
             logger.info("Pesan masuk %s: %.100s", masked, text)
-            resp = engine.get_response(text, memory.get(sender))
-            if resp['status'] == 'success':
-                memory.add(sender, text, resp['answer'])
+            resp = engine.get_response(text)
 
             sent = fonnte.send_message(sender, resp['answer'])
             t_sent = time.time()

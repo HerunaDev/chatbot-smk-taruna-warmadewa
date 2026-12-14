@@ -14,6 +14,9 @@ Aturan:
   - Variasi : daftar variasi pertanyaan (dipisah '|') yang ikut di-embed agar bahasa sehari-hari
     tetap menemukan entri yang sama. Kolom ini opsional; jika tidak dikirim saat edit/import,
     nilai lama dipertahankan.
+  - Sub_Kategori : topik entri. Satu pasangan (Kategori, Sub_Kategori) hanya boleh punya SATU entri aktif;
+    data bertopik sama harus di-edit, bukan ditambah
+  - Bentrok : Pertanyaan/Variasi tidak boleh sama maksudnya dengan milik entri aktif lain
   - Cek versi (optimistic lock): edit/nonaktif dengan `base_version` ditolak (409) jika entri
     sudah berubah sejak dibuka
 """
@@ -27,14 +30,16 @@ import shutil
 import threading
 from datetime import datetime
 
-COLUMNS = ['ID', 'Kategori', 'Pertanyaan', 'Variasi', 'Jawaban', 'Versi', 'Status', 'Tanggal', 'Alasan']
+from textnorm import match_key
+
+COLUMNS = ['ID', 'Kategori', 'Sub_Kategori', 'Pertanyaan', 'Variasi', 'Jawaban', 'Versi', 'Status', 'Tanggal', 'Alasan']
 # 'Variasi' dan 'Alasan' opsional agar CSV lama tetap terbaca
 REQUIRED_COLUMNS = ['ID', 'Kategori', 'Pertanyaan', 'Jawaban', 'Versi', 'Status', 'Tanggal']
 VAR_SEP = '|'
 MAX_VARIASI = 30          # jumlah variasi per entri
 MAX_VARIASI_LEN = 300     # panjang tiap variasi
 AKTIF, NONAKTIF = 'AKTIF', 'NONAKTIF'
-MAX_LEN = {'Kategori': 40, 'Pertanyaan': 300, 'Jawaban': 2000}
+MAX_LEN = {'Kategori': 40, 'Sub_Kategori': 60, 'Pertanyaan': 300, 'Jawaban': 2000}
 MAX_REASON = 200
 
 
@@ -118,7 +123,7 @@ class KBManager:
     # ── Validasi ──────────────────────────────────────────────
 
     @staticmethod
-    def _clean(kategori, pertanyaan, jawaban, variasi=None):
+    def _clean(kategori, pertanyaan, jawaban, variasi=None, sub_kategori=None):
         """variasi=None -> kunci 'Variasi' tidak ikut (nilai lama dipertahankan oleh pemanggil)."""
         data = {'Kategori': (kategori or '').strip(),
                 'Pertanyaan': (pertanyaan or '').strip(),
@@ -128,6 +133,11 @@ class KBManager:
                 raise KBError(f"{k} tidak boleh kosong")
             if len(v) > MAX_LEN[k]:
                 raise KBError(f"{k} maksimal {MAX_LEN[k]} karakter")
+        if sub_kategori is not None:
+            sub = " ".join(str(sub_kategori).split())
+            if len(sub) > MAX_LEN['Sub_Kategori']:
+                raise KBError(f"Sub kategori maksimal {MAX_LEN['Sub_Kategori']} karakter")
+            data['Sub_Kategori'] = sub
         if variasi is not None:
             items = list(variasi) if isinstance(variasi, (list, tuple)) else parse_variasi(variasi)
             items = [v for v in parse_variasi(VAR_SEP.join(items)) if _norm(v) != _norm(data['Pertanyaan'])]
@@ -167,10 +177,25 @@ class KBManager:
     def _versions(rows, entry_id):
         return sorted((r for r in rows if r['ID'] == entry_id), key=lambda r: int(r['Versi']))
 
-    def _check_duplicate(self, rows, pertanyaan, exclude_id=None):
+    @staticmethod
+    def _find_sub(rows, kategori, sub, exclude_id=None):
+        if not sub:
+            return None
+        return next((r for r in rows if r['Status'] == AKTIF and r['ID'] != exclude_id
+                     and _norm(r['Kategori']) == _norm(kategori) and _norm(r['Sub_Kategori']) == _norm(sub)), None)
+
+    def _check_duplicate(self, rows, data, exclude_id=None):
+        same = self._find_sub(rows, data['Kategori'], data.get('Sub_Kategori'), exclude_id)
+        if same:
+            raise KBError(f"Sub kategori '{same['Sub_Kategori']}' sudah ada di ID {same['ID']}. Edit entri itu, jangan tambah baru")
+        mine = {match_key(t): t for t in [data['Pertanyaan'], *parse_variasi(data.get('Variasi'))]}
         for r in rows:
-            if r['Status'] == AKTIF and r['ID'] != exclude_id and _norm(r['Pertanyaan']) == _norm(pertanyaan):
-                raise KBError(f"Pertanyaan sudah ada di entri aktif ID {r['ID']}")
+            if r['Status'] != AKTIF or r['ID'] == exclude_id:
+                continue
+            for t in [r['Pertanyaan'], *parse_variasi(r['Variasi'])]:
+                k = match_key(t)
+                if k in mine:
+                    raise KBError(f"Bentrok: '{mine[k]}' sama dengan '{t}' di ID {r['ID']} ({r['Sub_Kategori'] or r['Kategori']})")
 
     # ── Baca ──────────────────────────────────────────────────
 
@@ -209,7 +234,7 @@ class KBManager:
         if q:
             n = _norm(q)
             out = [r for r in out if n in _norm(r['Pertanyaan']) or n in _norm(r['Jawaban'])
-                   or n in _norm(r['Kategori']) or n == r['ID']]
+                   or n in _norm(r['Kategori']) or n in _norm(r['Sub_Kategori']) or n == r['ID']]
         return out
 
     def categories(self):
@@ -242,22 +267,25 @@ class KBManager:
 
     # ── Ubah ──────────────────────────────────────────────────
 
-    def add(self, kategori, pertanyaan, jawaban, alasan='', variasi=None):
-        data = self._clean(kategori, pertanyaan, jawaban, variasi if variasi is not None else '')
+    def add(self, kategori, pertanyaan, jawaban, alasan='', variasi=None, sub_kategori=None):
+        data = self._clean(kategori, pertanyaan, jawaban, variasi if variasi is not None else '', sub_kategori or '')
+        if not data['Sub_Kategori']:
+            raise KBError("Sub kategori wajib diisi")
         alasan = self._reason(alasan)
         with self._lock:
             rows = self._read_rows()
-            self._check_duplicate(rows, data['Pertanyaan'])
+            self._check_duplicate(rows, data)
             row = {'ID': self._next_id(rows), **data, 'Versi': '1', 'Status': AKTIF, 'Tanggal': self._now(), 'Alasan': alasan}
             rows.append(row)
             self._write_rows(rows)
         self._notify()
         return row
 
-    def edit(self, entry_id, kategori, pertanyaan, jawaban, alasan='', base_version=None, variasi=None):
+    def edit(self, entry_id, kategori, pertanyaan, jawaban, alasan='', base_version=None, variasi=None,
+             sub_kategori=None):
         """Versioning: baris lama NONAKTIF, baris baru Versi+1 AKTIF. Return None bila tidak ada perubahan.
         variasi=None mempertahankan variasi lama."""
-        data = self._clean(kategori, pertanyaan, jawaban, variasi)
+        data = self._clean(kategori, pertanyaan, jawaban, variasi, sub_kategori or None)
         alasan = self._reason(alasan)
         with self._lock:
             rows = self._read_rows()
@@ -268,9 +296,10 @@ class KBManager:
                 raise KBError("Entri nonaktif. Aktifkan kembali sebelum mengedit")
             self._check_base(old, base_version)
             data.setdefault('Variasi', old['Variasi'])
+            data.setdefault('Sub_Kategori', old['Sub_Kategori'])
             if all(old[k] == data[k] for k in data):
                 return None
-            self._check_duplicate(rows, data['Pertanyaan'], exclude_id=entry_id)
+            self._check_duplicate(rows, data, exclude_id=entry_id)
             old['Status'] = NONAKTIF
             new = {'ID': entry_id, **data, 'Versi': str(max(int(r['Versi']) for r in self._versions(rows, entry_id)) + 1),
                    'Status': AKTIF, 'Tanggal': self._now(), 'Alasan': alasan}
@@ -310,7 +339,7 @@ class KBManager:
             if self._active(rows, entry_id):
                 raise KBError("Entri sudah aktif")
             latest = versions[-1]
-            self._check_duplicate(rows, latest['Pertanyaan'], exclude_id=entry_id)
+            self._check_duplicate(rows, latest, exclude_id=entry_id)
             latest['Status'], latest['Tanggal'] = AKTIF, self._now()
             self._append_reason(latest, 'Diaktifkan kembali', alasan)
             self._write_rows(rows)
@@ -332,10 +361,11 @@ class KBManager:
             if cur is None:
                 raise KBError("Entri nonaktif. Aktifkan kembali sebelum memulihkan versi")
             self._check_base(cur, base_version)
-            data = {k: target[k] for k in ('Kategori', 'Pertanyaan', 'Variasi', 'Jawaban')}
+            data = {k: target[k] for k in ('Kategori', 'Sub_Kategori', 'Pertanyaan', 'Variasi', 'Jawaban')}
+            data['Sub_Kategori'] = data['Sub_Kategori'] or cur['Sub_Kategori']
             if all(cur[k] == data[k] for k in data):
                 raise KBError(f"Isi v{version} sama dengan versi aktif saat ini")
-            self._check_duplicate(rows, data['Pertanyaan'], exclude_id=entry_id)
+            self._check_duplicate(rows, data, exclude_id=entry_id)
             cur['Status'] = NONAKTIF
             new = {'ID': entry_id, **data, 'Versi': str(max(int(v['Versi']) for v in versions) + 1),
                    'Status': AKTIF, 'Tanggal': self._now(),
@@ -382,20 +412,24 @@ class KBManager:
             for line, raw in enumerate(incoming, start=2):
                 try:
                     data = self._clean(raw.get('Kategori'), raw.get('Pertanyaan'), raw.get('Jawaban'),
-                                       raw.get('Variasi') if 'Variasi' in fields else None)
+                                       raw.get('Variasi') if 'Variasi' in fields else None,
+                                       (raw.get('Sub_Kategori') or '').strip() or None)
                     eid = (raw.get('ID') or '').strip()
                     active = self._active(rows, eid) if eid else None
                     if active is None and not eid:
                         active = next((r for r in rows if r['Status'] == AKTIF
                                        and _norm(r['Pertanyaan']) == _norm(data['Pertanyaan'])), None)
+                    if active is None and not eid:
+                        active = self._find_sub(rows, data['Kategori'], data.get('Sub_Kategori'))
                     if active:
+                        data.setdefault('Sub_Kategori', active['Sub_Kategori'])
                         data.setdefault('Variasi', active['Variasi'])
                         if all(active[k] == data[k] for k in data):
                             summary['tidak_berubah'] += 1
                             summary['detail'].append({'baris': line, 'aksi': 'tidak_berubah', 'id': active['ID'],
                                                       'pertanyaan': data['Pertanyaan']})
                             continue
-                        self._check_duplicate(rows, data['Pertanyaan'], exclude_id=active['ID'])
+                        self._check_duplicate(rows, data, exclude_id=active['ID'])
                         old_vals = dict(active)
                         active['Status'] = NONAKTIF
                         ver = max(int(r['Versi']) for r in self._versions(rows, active['ID'])) + 1
@@ -409,7 +443,9 @@ class KBManager:
                     else:
                         if eid and self._versions(rows, eid):
                             raise KBError(f"ID {eid} nonaktif; aktifkan dulu lewat dashboard")
-                        self._check_duplicate(rows, data['Pertanyaan'])
+                        if not data.get('Sub_Kategori'):
+                            raise KBError("Sub kategori wajib diisi untuk entri baru")
+                        self._check_duplicate(rows, data)
                         new_id = eid if eid.isdigit() else self._next_id(rows)
                         data.setdefault('Variasi', '')
                         rows.append({'ID': new_id, **data, 'Versi': '1', 'Status': AKTIF, 'Tanggal': self._now(),

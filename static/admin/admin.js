@@ -8,7 +8,7 @@ const VIEWS = {
   test: ['Uji chatbot', 'Ketik pertanyaan dan lihat entri mana yang diambil bot, lengkap dengan skornya.'],
   inbox: ['Belum terjawab', 'Pertanyaan siswa yang tidak ditemukan jawabannya. Tambahkan ke knowledge base agar bot bisa menjawabnya.'],
 };
-const S = { view: 'entries', f: 'all', q: '', cat: '', sort: 'id', page: 1, rows: [], sel: null, edit: null,
+const S = { view: 'entries', f: 'all', q: '', cat: '', sub: '', sort: 'id', page: 1, rows: [], sel: null, edit: null,
             sync: null, loaded: false, fresh: null, hist: null, tab: 'tl', cmp: null, onSaved: null, importFile: null };
 
 const $ = s => document.querySelector(s);
@@ -122,7 +122,7 @@ async function load() {
   S.rows = d.entries; S.sync = d.sync; S.loaded = true;
   if (!S.q && !S.cat && S.f === 'all') S.pool = d.entries;
   const maxp = Math.max(1, Math.ceil(S.rows.length / PAGE)); S.page = Math.min(S.page, maxp);
-  renderStats(d); renderCats(d.categories); renderTable();
+  renderStats(d); renderCats(d.categories); renderSubFilter(); renderTable();
 }
 
 function renderStats(d) {
@@ -164,14 +164,21 @@ function renderCats(list) {
   $('#cats').replaceChildren(...list.map(k => h('option', { value: k })));
 }
 
+function renderSubFilter() {
+  const list = [...new Set(S.rows.map(r => r.Sub_Kategori).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  if (!list.includes(S.sub)) S.sub = '';
+  $('#subf').replaceChildren(h('option', { value: '' }, 'Semua sub kategori'), ...list.map(k => h('option', { value: k, selected: k === S.sub }, k)));
+}
+$('#subf').onchange = e => { S.sub = e.target.value; S.page = 1; renderTable(); };
+
 function renderTable() {
-  let rows = [...S.rows];
+  let rows = S.rows.filter(r => !S.sub || r.Sub_Kategori === S.sub);
   if (S.sort === 'new') rows.sort((a, b) => String(b.Tanggal).localeCompare(String(a.Tanggal)));
   const n = rows.length, mp = Math.max(1, Math.ceil(n / PAGE)); rows = rows.slice((S.page - 1) * PAGE, S.page * PAGE);
   const tb = $('#tb');
   if (!n) {
-    const filtered = S.q || S.cat || S.f !== 'all';
-    tb.replaceChildren(h('tr', {}, h('td', { colspan: 7, style: 'display:table-cell;grid-column:1/-1' }, h('div', { class: 'empty' }, svg('search'),
+    const filtered = S.q || S.cat || S.sub || S.f !== 'all';
+    tb.replaceChildren(h('tr', {}, h('td', { colspan: 8, style: 'display:table-cell;grid-column:1/-1' }, h('div', { class: 'empty' }, svg('search'),
       h('b', {}, filtered ? 'Tidak ada entri yang cocok' : 'Knowledge base masih kosong'),
       filtered ? 'Ubah kata kunci atau filter.' : 'Tambahkan entri pertama atau import dari CSV.',
       filtered ? btn('Hapus filter', 'ghost sm', 'x', resetFilters) : btn('Tambah entri', 'primary', 'plus', () => openForm(null))))));
@@ -181,6 +188,7 @@ function renderTable() {
       const tr = h('tr', { class: (S.sel === r.ID ? 'sel ' : '') + (S.fresh === r.ID ? 'fresh' : '') },
         h('td', { class: 'id' }, '#' + r.ID),
         h('td', { class: 'cat' }, h('span', { class: 'dot', style: 'background:' + color(r.Kategori) }), r.Kategori),
+        h('td', { class: 'subk' }, r.Sub_Kategori || '-'),
         h('td', { class: 'qa' }, h('div', { class: 'q' }, r.Pertanyaan), h('div', { class: 'a', title: r.Jawaban }, r.Jawaban)),
         h('td', { class: 'vr' }, h('span', { class: 'pill ver' }, 'v' + r.Versi)),
         h('td', { class: 'st' }, h('span', { class: 'pill ' + r.Status }, act ? 'Aktif' : 'Nonaktif')),
@@ -197,7 +205,7 @@ function renderTable() {
   $('#info').textContent = n ? `${n} entri · halaman ${S.page} dari ${mp}` : '0 entri';
   $('#prev').disabled = S.page <= 1; $('#next').disabled = S.page >= mp;
 }
-function resetFilters() { S.q = ''; S.cat = ''; S.f = 'all'; $('#q').value = ''; setView('entries'); load(); }
+function resetFilters() { S.q = ''; S.cat = ''; S.sub = ''; S.f = 'all'; $('#q').value = ''; setView('entries'); load(); }
 
 async function deactivate(r) {
   const c = await ask({ title: `Nonaktifkan entri #${r.ID}?`, body: 'Chatbot berhenti memakai entri ini. Datanya tidak dihapus dan bisa diaktifkan kembali.',
@@ -214,27 +222,150 @@ async function reactivate(r) {
 }
 async function afterChange(id) { await load(); if (S.hist === id && $('#sheet').open) showHist(id, true); if (S.view === 'inbox') loadInbox(); }
 
+/* >>> textnorm: salinan textnorm.py (match_key). Ubah bersamaan dengan file Python-nya. */
+const TN_SLANG = new Map([["dmn", "di mana"], ["dimana", "di mana"], ["dmna", "di mana"], ["dimn", "di mana"], ["dimna", "di mana"], ["mn", "mana"], ["brp", "berapa"], ["brapa", "berapa"], ["brpa", "berapa"], ["gmn", "bagaimana"], ["gmna", "bagaimana"], ["gimana", "bagaimana"], ["gmana", "bagaimana"], ["bgmn", "bagaimana"], ["kpn", "kapan"], ["sklh", "sekolah"], ["skolah", "sekolah"], ["sekolahan", "sekolah"], ["skul", "sekolah"], ["kls", "kelas"], ["jrsn", "jurusan"], ["jurusn", "jurusan"], ["pljrn", "pelajaran"], ["dftr", "daftar"], ["pendaftran", "pendaftaran"], ["almt", "alamat"], ["alamt", "alamat"], ["nmr", "nomor"], ["no", "nomor"], ["nomer", "nomor"], ["tlp", "telepon"], ["telp", "telepon"], ["tlpn", "telepon"], ["telpon", "telepon"], ["hp", "telepon"], ["bayarnya", "bayar"], ["byr", "bayar"], ["bln", "bulan"], ["thn", "tahun"], ["jm", "jam"], ["ga", "tidak"], ["gak", "tidak"], ["gk", "tidak"], ["nggak", "tidak"], ["enggak", "tidak"], ["engga", "tidak"], ["ngga", "tidak"], ["yg", "yang"], ["dgn", "dengan"], ["utk", "untuk"], ["bs", "bisa"], ["sy", "saya"], ["aja", "saja"], ["ajah", "saja"], ["udah", "sudah"], ["udh", "sudah"], ["blm", "belum"], ["fnb", "f&b"], ["praktek", "praktik"], ["perbulan", "per bulan"], ["pertahun", "per tahun"]]);
+const TN_KELAS = new Map([["10", "x"], ["11", "xi"], ["12", "xii"]]);
+const TN_FILLER = new Set(["admin", "apa", "apakah", "deh", "di", "dong", "donk", "hai", "halo", "ingin", "ini", "itu", "kah", "kak", "kakak", "lho", "loh", "maaf", "mau", "mimin", "min", "nanya", "nih", "nya", "pengen", "permisi", "saja", "sekolah", "sih", "sini", "smk", "tahu", "tanya", "taruna", "tarunawarmadewa", "tau", "tolong", "tuh", "warmadewa", "ya", "yah", "yang"]);
+function tnNormalize(text) {
+  const t = String(text || '').toLowerCase().replace(/\bf\s*(?:&|n|and)\s*b\b/g, 'fnb');
+  const out = [];
+  for (let w of t.match(/[a-z0-9]+/g) || []) {
+    if (w.length > 5 && w.endsWith('nya') && !['hanya', 'punya', 'tanya', 'bertanya'].includes(w)) w = w.slice(0, -3);
+    out.push(...(TN_SLANG.has(w) ? TN_SLANG.get(w) : w).split(/\s+/).filter(Boolean));
+  }
+  for (let i = 1; i < out.length; i++) if (out[i - 1] === 'kelas' && TN_KELAS.has(out[i])) out[i] = TN_KELAS.get(out[i]);
+  return out.join(' ').replaceAll('f&b', 'fnb');
+}
+function matchKey(text) {
+  const words = new Set(tnNormalize(text).split(/\s+/).filter(Boolean));
+  const rest = [...words].filter(w => !TN_FILLER.has(w));
+  return (rest.length ? rest : [...words]).sort().join(' ');
+}
+/* <<< textnorm */
+
+/* ── bentrok pertanyaan/variasi dengan entri aktif lain (server tetap penentu akhir) ── */
+function varConflicts() {
+  const f = $('#f'), eid = S.edit && S.edit.id;
+  if (S.thRef !== S.active || S.thId !== eid) {
+    S.thRef = S.active; S.thId = eid; S.th = new Map();
+    (S.active || []).forEach(r => {
+      if (r.ID === eid) return;
+      [r.Pertanyaan, ...(r.Variasi || '').split('|')].map(t => (t || '').trim()).filter(Boolean).forEach(t => {
+        const k = matchKey(t); if (k && !S.th.has(k)) S.th.set(k, { t, r });
+      });
+    });
+  }
+  const seen = new Set(), out = [];
+  [f.pertanyaan.value, ...f.variasi.value.split(/\n|\|/)].map(t => t.trim()).filter(Boolean).forEach(t => {
+    const k = matchKey(t), hit = k && S.th.get(k);
+    if (hit && !seen.has(k)) { seen.add(k); out.push({ mine: t, theirs: hit.t, r: hit.r }); }
+  });
+  return out;
+}
+function varCheck() {
+  const c = S.varConf = varConflicts(), box = $('#varDup');
+  box.hidden = !c.length;
+  if (c.length) $('#varDupB').replaceChildren(...c.slice(0, 5).map(x => h('div', {}, `“${x.mine}” sama dengan “${x.theirs}” di #${x.r.ID} (${x.r.Sub_Kategori || x.r.Kategori})`)),
+    ...(c.length > 5 ? [h('div', {}, `dan ${c.length - 5} lainnya`)] : []));
+  syncSave();
+}
+
 /* ── form tambah / edit ── */
-function updateCounts() { $$('[data-for]').forEach(c => { const el = $('#f')[c.dataset.for]; c.textContent = `${el.value.length}/${el.maxLength}`; }); }
+const MAX_VAR = 30;
+const varN = () => new Set($('#f').variasi.value.split(/\n|\|/).map(l => l.trim().replace(/\s+/g, ' ').toLowerCase()).filter(Boolean)).size;
+function updateCounts() {
+  $$('[data-for]').forEach(c => {
+    const el = $('#f')[c.dataset.for];
+    if (c.dataset.for === 'variasi') {
+      const n = varN(); c.textContent = n > MAX_VAR ? `${n}/${MAX_VAR} variasi · hapus ${n - MAX_VAR}` : `${n}/${MAX_VAR} variasi`;
+      c.classList.toggle('over', n > MAX_VAR); c.classList.toggle('near', n >= MAX_VAR - 3 && n <= MAX_VAR);
+    } else { c.textContent = `${el.value.length}/${el.maxLength}`; c.classList.toggle('near', el.value.length >= el.maxLength * .9); }
+  });
+  varCheck();
+}
+/* tombol Simpan: mati hanya dengan alasan yang terlihat */
+function syncSave() {
+  const b = $('#ds'), why = S.dup ? `Sub kategori sudah dipakai entri #${S.dup.ID}. Edit entri itu.` : (S.varConf || []).length ? `Variasi bentrok dengan entri #${S.varConf[0].r.ID}. Ubah atau hapus baris itu.` : varN() > MAX_VAR ? `Variasi maksimal ${MAX_VAR}. Hapus ${varN() - MAX_VAR}.` : '';
+  b.disabled = !!why; b.title = why;
+}
+/* textarea tumbuh mengikuti isi (batas tinggi di CSS) */
+function grow(el) { if (!el.offsetParent) return; el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; }
+const growAll = () => $$('#f textarea.auto').forEach(grow);
 function openForm(r, prefill = {}) {
   S.edit = r ? { id: r.ID, base: r.Versi } : null; S.onSaved = prefill.onSaved || null;
   const f = $('#f'); f.reset(); $('#de').textContent = ''; $('#conf').hidden = true;
   $('#dt').textContent = r ? `Edit entri #${r.ID}` : 'Tambah entri baru';
   $('#dsub').textContent = r ? `Menyimpan akan membuat v${+r.Versi + 1}. v${r.Versi} tetap tersimpan di riwayat.` : 'Entri baru langsung dipakai chatbot setelah disimpan.';
-  if (r) { f.kategori.value = r.Kategori; f.pertanyaan.value = r.Pertanyaan; f.jawaban.value = r.Jawaban; f.variasi.value = (r.Variasi || '').split('|').map(s => s.trim()).filter(Boolean).join('\n'); }
+  if (r) { f.kategori.value = r.Kategori; f.sub_kategori.value = r.Sub_Kategori || ''; f.pertanyaan.value = r.Pertanyaan; f.jawaban.value = r.Jawaban; f.variasi.value = (r.Variasi || '').split('|').map(s => s.trim()).filter(Boolean).join('\n'); }
   else { f.kategori.value = prefill.kategori || ''; f.pertanyaan.value = prefill.pertanyaan || ''; f.alasan.value = prefill.alasan || ''; }
-  updateCounts(); $('#dlg').showModal();
+  if (!$('#dlg').open) S.opener = document.activeElement;
+  updateCounts(); loadSubs(); S.snap = snap(); $('#dlg').showModal(); growAll();
   (r || prefill.pertanyaan ? f.jawaban : f.kategori).focus();
 }
-$('#f').addEventListener('input', updateCounts);
-$('#dc').onclick = () => $('#dlg').close();
+$('#f').addEventListener('input', e => { updateCounts(); if (e.target.matches('textarea.auto')) grow(e.target); });
+
+/* ── sub kategori: tampilkan yang sudah ada supaya data bertopik sama di-update, bukan ditambah ── */
+async function loadSubs() {
+  S.active = [];
+  checkSub();
+  try { S.active = (await api('/entries?status=AKTIF')).entries; } catch (e) { toast(e.message, true); }
+  checkSub();
+}
+function checkSub() {
+  const f = $('#f'), norm = s => (s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const inCat = (S.active || []).filter(r => norm(r.Kategori) === norm(f.kategori.value) && r.Sub_Kategori);
+  $('#subs').replaceChildren(...inCat.map(r => h('option', { value: r.Sub_Kategori })));
+  const hit = inCat.find(r => norm(r.Sub_Kategori) === norm(f.sub_kategori.value) && r.ID !== (S.edit && S.edit.id));
+  S.dup = hit || null;
+  $('#subHint').textContent = hit ? '' : inCat.length ? 'Sudah ada: ' + inCat.map(r => r.Sub_Kategori).join(', ') : 'Belum ada sub kategori di kategori ini.';
+  $('#subDup').hidden = !hit;
+  const sv = norm(f.sub_kategori.value);
+  const other = hit || !sv ? [] : (S.active || []).filter(r => r.ID !== (S.edit && S.edit.id) && norm(r.Sub_Kategori) === sv && norm(r.Kategori) !== norm(f.kategori.value));
+  $('#subSame').hidden = !other.length;
+  if (other.length) {
+    $('#subSameT').textContent = 'Nama sub kategori ini juga dipakai di kategori lain';
+    $('#subSameB').textContent = other.map(r => `${r.Kategori} (#${r.ID})`).join(', ') + '. Tetap bisa disimpan. Pastikan ini topik yang berbeda, bukan duplikat.';
+  }
+  if (hit) {
+    const a = hit.Jawaban || '';
+    $('#subDupT').textContent = `Sub kategori ini sudah dipakai entri #${hit.ID}`;
+    $('#subDupB').textContent = `Satu topik cukup satu entri, supaya chatbot tidak punya jawaban ganda. Jawaban saat ini: ${a.length > 110 ? a.slice(0, 110) + '…' : a}`;
+    $('#subEdit').textContent = `Edit entri #${hit.ID}`;
+    $('#subEdit').onclick = () => { $('#dlg').close(); openForm(hit); };
+  }
+  varCheck();
+}
+['kategori', 'sub_kategori'].forEach(n => $('#f')[n].addEventListener('input', checkSub));
+/* tutup form: X, Batal, Esc, klik latar. Jika ada perubahan, minta konfirmasi dulu. */
+const snap = () => JSON.stringify([...new FormData($('#f'))]);
+async function closeForm() {
+  if (snap() !== S.snap && !(await ask({ title: 'Buang perubahan?', body: 'Isian yang belum disimpan akan hilang.', confirm: 'Buang', danger: true })).ok) return;
+  $('#dlg').close();
+}
+function restoreFocus(id) {
+  let o = S.opener;
+  if (!o || !o.isConnected) o = [...$$('[aria-label^="Edit entri "]')].find(b => ((b.getAttribute('aria-label').match(/^Edit entri (\d+)/) || [])[1]) == id) || (id == null ? $('#new') : null);
+  if (o && o.focus) o.focus();
+}
+$('#dlg').addEventListener('close', () => { if (!$('#dlg').open) restoreFocus(S.edit && S.edit.id); });
+$('#dc').onclick = $('#dx').onclick = closeForm;
+$('#dlg').addEventListener('cancel', e => { e.preventDefault(); closeForm(); });
+function backdropClose(d, fn) {
+  let down; d.addEventListener('mousedown', e => { down = e.target; });
+  d.addEventListener('click', e => { if (e.target === d && down === d) fn(); });
+}
+backdropClose($('#dlg'), closeForm);
+backdropClose($('#cfm'), () => $('#cfm').close());
+backdropClose($('#ipd'), () => $('#ipd').close());
+$('#cfx').onclick = () => $('#cfm').close();
+$('#ipx').onclick = () => $('#ipd').close();
 $('#new').onclick = () => openForm(null);
 
 async function submitForm(force = false) {
   const f = $('#f'), b = $('#ds'); $('#de').textContent = '';
   await busy(b, async () => {
     try {
-      const body = { kategori: f.kategori.value, pertanyaan: f.pertanyaan.value, jawaban: f.jawaban.value, variasi: f.variasi.value, alasan: f.alasan.value };
+      const body = { kategori: f.kategori.value, sub_kategori: f.sub_kategori.value, pertanyaan: f.pertanyaan.value, jawaban: f.jawaban.value, variasi: f.variasi.value, alasan: f.alasan.value };
       const ed = S.edit;
       if (ed && !force) body.base_version = ed.base;
       const d = ed ? await api('/entries/' + ed.id, { method: 'PUT', body: JSON.stringify(body) }) : await post('/entries', body);
@@ -242,7 +373,7 @@ async function submitForm(force = false) {
       const id = ed ? ed.id : d.entry.ID; S.fresh = id;
       toast(ed && !d.changed ? 'Tidak ada perubahan untuk disimpan' : ed ? `Tersimpan sebagai v${d.entry.Versi}` : `Entri #${d.entry.ID} ditambahkan`);
       if (S.onSaved) { const cb = S.onSaved; S.onSaved = null; await cb(d.entry); }
-      await afterChange(id);
+      await afterChange(id); restoreFocus(ed ? id : null);
       if (S.view === 'test' && $('#tq').value) runTest();
     } catch (x) {
       if (x.status === 409 && S.edit) {
@@ -314,7 +445,7 @@ function compare(hs) {
       h('div', { class: 'dcols' }, h('div', { class: 'dbox old' }, h('small', {}, 'Sebelum · v' + A.Versi), o), h('div', { class: 'dbox new' }, h('small', {}, 'Sesudah · v' + B.Versi), n)));
   };
   const why = B.Alasan ? h('div', { class: 'banner info', style: 'margin-bottom:16px' }, svg('message-square-plus'), h('div', {}, h('b', {}, `Alasan v${B.Versi}: `), B.Alasan)) : null;
-  return h('div', {}, pick, A === B ? h('p', { class: 'hint' }, 'Pilih dua versi yang berbeda.') : [why, field('Pertanyaan', A.Pertanyaan, B.Pertanyaan), field('Jawaban', A.Jawaban, B.Jawaban), field('Kategori', A.Kategori, B.Kategori)]);
+  return h('div', {}, pick, A === B ? h('p', { class: 'hint' }, 'Pilih dua versi yang berbeda.') : [why, field('Pertanyaan', A.Pertanyaan, B.Pertanyaan), field('Jawaban', A.Jawaban, B.Jawaban), field('Kategori', A.Kategori, B.Kategori), field('Sub kategori', A.Sub_Kategori || '', B.Sub_Kategori || '')]);
 }
 
 async function restore(v, active) {

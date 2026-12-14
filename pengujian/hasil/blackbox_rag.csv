@@ -1,5 +1,5 @@
-﻿Aktivitas,Hasil Aktual,Jawaban Chatbot,Status
-"Pertanyaan kata kunci: ""Cara Daftar SMK Taruna Warmadewa""","status=success; dokumen=['041', '040', '001']; skor=0.8474",Pendaftaran siswa baru SMK Taruna Warmadewa dapat dilakukan melalui link bit.ly/STARWAR-Daftar2026 atau dengan berkunjung langsung ke SMK Taruna Warmadewa di Jl. Akasia No. 16 Tanjung Bungkak Denpasar.,Berhasil
-"Pertanyaan ambigu: ""Apa aja yang dibutuhin buat daftar?""",status=success; dokumen=['042']; skor=0.8742,Untuk persyaratan pendaftaran bisa dilihat melalui bit.ly/STARWAR-Daftar2026.,Berhasil
-"Pertanyaan typo: ""jurusan pa aj yg ada?""","status=success; dokumen=['007', '010', '071']; skor=0.8",SMK Taruna Warmadewa memiliki 2 kompetensi keahlian yaitu Desain Komunikasi Visual (DKV) dan Perhotelan.,Berhasil
-"Pertanyaan parafrase: ""Ada program keahlian apa di sini?""",status=success; dokumen=['010']; skor=0.7751,SMK Taruna Warmadewa memiliki 2 program keahlian yaitu Desain Komunikasi Visual (DKV) dan Perhotelan.,Berhasil
+﻿Aktivitas,Hasil yang Diharapkan,Hasil Aktual,Status
+"Pertanyaan berkata kunci: ""Cara Daftar SMK Taruna Warmadewa""",Dokumen sesuai pertanyaan,Dokumen 040 terambil,Berhasil
+"Pertanyaan ambigu: ""Apa aja yang dibutuhin buat daftar?""",Dokumen paling relevan lewat semantic search,Dokumen 041 terambil,Berhasil
+"Pertanyaan typo: ""jurusan pa aj yg ada?""",Tetap mengembalikan dokumen relevan,"Dokumen 007, 065, 015 terambil",Berhasil
+"Pertanyaan parafrase: ""Ada program keahlian apa di sini?""",Menemukan dokumen relevan,Dokumen 007 terambil,Berhasil
